@@ -1,0 +1,140 @@
+{
+    "mcpServers": {
+      "supabase": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@supabase/mcp-server-supabase@latest",
+          "--access-token",
+          "sbp_dfda357f17fc4c9db29193afd335f8fa62bf5de1"
+        ]
+      },
+      "exa": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "exa-mcp-server",
+          "--tools=web_search_exa,research_paper_search,company_research,crawling,competitor_finder,linkedin_search,wikipedia_search_exa,github_search"
+        ],
+        "env": {
+          "EXA_API_KEY": "2b4cdead-1de0-4959-ba19-247f8e6c8377",
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      },
+      "github": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-github"
+        ],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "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",
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      },
+      "mem0": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@pinkpixel/mem0-mcp"
+        ],
+        "env": {
+          "MEM0_API_KEY": "m0-DlLPtt7fq6x88K8vPaSTb8hnCmqIwbja7bK1EylE",
+          "DEFAULT_USER_ID": "claude_user",
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      },
+      "vercel": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "vercel-mcp",
+          "VERCEL_API_KEY=gUbzLm3SIo4vCc7nKLObZsDv"
+        ]
+      },
+      "browsermcp": {
+        "command": "npx",
+        "args": ["@browsermcp/mcp@latest"]
+      },
+      "netlify": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "@netlify/mcp"],
+        "env": {
+          "NETLIFY_PERSONAL_ACCESS_TOKEN": "nfp_HUYyUG9McorZBooKyK2q8ssPjkux3zny93b8"
+        }
+      },
+      "sentry": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "sentry-issues-mcp@latest"
+        ],
+        "env": {
+          "SENTRY_HOST": "https://sentry.io",
+          "SENTRY_USER_TOKEN": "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",
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      },
+      "playwright": {
+        "command": "npx",
+        "args": ["-y", "@executeautomation/playwright-mcp-server"]
+      },
+      "XcodeBuildMCP": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "xcodebuildmcp@latest"
+        ],
+        "env": {
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      },
+      "edgeone-pages-mcp-server": {
+        "command": "npx",
+        "args": ["-y", "edgeone-pages-mcp@latest"],
+        "env": {
+          "EDGEONE_PAGES_API_TOKEN": "7+/ufUDDOi6vQX5PQTPjHfunMdiRruGJPg0si69t+Jg=",
+          "EDGEONE_PAGES_PROJECT_NAME": "",
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      },
+      "brightdata": {
+        "command": "npx",
+        "args": ["@brightdata/mcp"],
+        "env": {
+          "API_TOKEN": "3736b5819a0da79e1c4b09dfbdb5bb53d52209ab05610e4b51e49a7739c3df5b"
+        }
+      },
+      "graphiti": {
+        "transport": "stdio",
+        "command": "/Users/ganlin/.local/bin/uv",
+        "args": [
+          "run",
+          "--isolated",
+          "--directory",
+          "/Users/ganlin/Desktop/pandoc/graphiti/mcp_server",
+          "--project",
+          ".",
+          "graphiti_mcp_server.py",
+          "--transport",
+          "stdio"
+        ],
+        "env": {
+          "NEO4J_URI": "bolt://localhost:7687",
+          "NEO4J_USER": "neo4j",
+          "NEO4J_PASSWORD": "ghg521816",
+          "OPENAI_API_KEY": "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",
+          "MODEL_NAME": "gpt-4.1-mini",
+          "MCP_TIMEOUT": "600000",
+          "MCP_TOOL_TIMEOUT": "600000"
+        }
+      }
+    }
+  }  

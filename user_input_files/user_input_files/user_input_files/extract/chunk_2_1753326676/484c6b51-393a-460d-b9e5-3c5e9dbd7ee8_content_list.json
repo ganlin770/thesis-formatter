@@ -1,0 +1,1336 @@
+[
+    {
+        "type": "text",
+        "text": "式中 C——总支出由消费",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "投资",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "G——政府支出",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "⑶公式中的主体，拉丁字母（英文）一般用斜体，俄文字母一般用正体，缩写字（如sin,log, max，lim, ln 等）和运算符号（∑， $\\Delta$ ，∂，∏，∪，∩，∈，∵，∴，∫等）用正体，阿拉伯数字用正体。各种符号以及数学上的缩写字和前后的字母之间都要空四分之一字符。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "2.数学公式的转行和变换",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "⑴很长的数学公式请尽可能在 $=$ （等号）或类同的其他关系符号（如 $<$ ，＞，≤，≥，≠）处转行，如果做不到这一点，最好在 $^{\\bullet\\bullet}+,\\,\\,-\\,^{\\bullet\\bullet}$ 号处转行。如果算式不是多项式（即式中没有 $^+$ 、-号）的，则可在乘号处转行，用乘号（ $\\times$ 或·）连接。等号，加、减号，乘号都应放在下行之首。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "⑵数学公式转行后上下行以等号对齐。分行要匀称，不要一行太长一行太短。在两行都不太长的情况下，最好左右拉开，不要居中排。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "⑶如果上行算式中有等号，下行以“+、-”号处转行的，一般下行以“+、-”号起首的算式应比上行的等号退后一格。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "⑷有时候限于版面的地位或为了便于转行，数学公式可改变形式，仍不失其原意。分子分母都为多项式，则将直式改排横式时都须加括号。分子为简单式，分母为多项式，改为横式时只需要将分母用括号括起来。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "六、一般格式要求",
+        "text_level": 1,
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "1.论文（设计）各部分装订顺序的要求(装入论文档案袋)",
+        "text_level": 1,
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "论文封面诚信承诺书",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "中英文摘要（包括题目、班级、姓名、指导老师、关键词）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "论文正文中文目录正文（含脚注）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "参考文献致谢",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）答辩记录普通本科毕业论文（设计）答辩委员会评定表普通本科毕业论文（设计）选题方向审核表普通本科毕业论文（设计）文献综述普通本科毕业论文（设计）开题报告及任务书普通本科毕业论文（设计）工作中期检查表",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）指导情况登记表（至少3 次）  \n普通本科毕业论文（设计）指导教师评阅表  \n普通本科毕业论文（设计）评阅教师评阅表  \n附录（可有可无）  \n封底",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2.封面：采用教务部统一格式",
+        "text_level": 1,
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "中文题目：限20 字，三号宋体加粗，题目一行排不下时可排两行；作者姓名、指导导师姓名等，三号宋体，行间距固定值28；日期：小三号宋体",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "3.诚信承诺书（单设一页）",
+        "text_level": 1,
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "4.中（英）文摘要：",
+        "text_level": 1,
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "中文摘要、英文摘要分页。中文摘要约300 字。为了便于文献检索，应在中文摘要下方另起一行注明论文的关键词（3-5 个），关键词之间用分号分隔。英文摘要内容应与中文摘要和关键字相对应。“摘要”小三号黑体居中，“关键词”小四号黑体加方括号，中文摘要和关键词均为小四号楷体。英文摘要和关键词用小4 号Time New Roman，英文“摘要”用小3号Arial Black,英文“关键词”用小4 号Arial Black。",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "5.中文目录：应是论文的提纲，也是论文组成部分的小标题。",
+        "text_level": 1,
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "【示例】：",
+        "text_level": 1,
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "1 引言",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "2 系统模型设计  \n2.1 高新技术产品项目定量评价. 3  \n2.1.1 高新技术产品定量化评价指标体系. .4  \n2.1.2 层次分析(AHP)法.. .6  \n2.1.3 高新技术产品评价方法. .8  \n2.2 高新技术产业化风险评价. .10  \n2.2.1 高新技术产业化风险评价指标体系. ..11  \n2.2.2 高新技术产业化风险评价方法. .15",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "（注意：中文摘要、英文摘要、目录不要页眉，页码按罗马数字排序，即Ⅰ、Ⅱ、Ⅲ、Ⅳ、Ⅴ、Ⅵ、…，页码位于页面底端居中。目录编号等之间的“.”（如2.3）需要使用西文标点）",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "6.正文",
+        "text_level": 1,
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "⑴层次代号的格式如下：一级标号： $1\\ \\ \\times\\times\\times$ 二级标号： $1.\\ 1\\times\\times\\times$ 三级标号： $1.\\;1.\\;1\\;\\times\\times\\times$ ⑵论文字体、字形及字号要求$\\textcircled{1}$ 层级字体、字形",
+        "page_idx": 1
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "一级标题： $1\\ \\times\\times\\times$ 小三号宋体加粗二级标题： $1.\\ 1\\times\\times\\times$ 四号宋体字加粗三级标题： $1.\\;1.\\;1\\;\\times\\times\\times$ 小四号宋体字加粗",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "$\\circled{2}$ 图表标号：",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "图：1.1 图：1.2 图：1.3 图：2.1 图：2.2 图：2.3……",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "（标在图正下方）宋体小四号$\\circled{3}$ 表：1.1 表：1.2 表：1.3 表：2.1 表：2.2 表：2.3…（标在表正上方）宋体小四号$\\circledast$ 参考文献及页眉宋体五号⑶段落及行间距要求正文段落和标题一律取“固定行间距22pt”。",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "7.脚注：正文小五号宋体，取固定行距12pt ",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "8.参考文献:“参考文献”小三宋体居中，正文五号宋体，取固定行距18pt。注意不要在一篇参考文献段落的中间换页。",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "9.页眉：正文部分插入页眉，页眉内容为：江西财经大学现代经济管理学院普通本科毕业论文，参考文献、致谢、附录等无须插入页眉。",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "10.页码：从引言开始按阿拉伯数字连续编排，页码位于页面底端居中。",
+        "page_idx": 2
+    },
+    {
+        "type": "text",
+        "text": "11.论文用纸及打印规格要求",
+        "text_level": 1,
+        "page_idx": 2
+    },
+    {
+        "type": "table",
+        "img_path": "images/vu2ffo.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            "注：根据论文的薄厚程度，自由选择单面或双面打印。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td rowspan=\"2\">纸张规格、 尺寸 （mm)</td><td colspan=\"2\">每页印刷版面尺寸 （mm）</td><td rowspan=\"2\">每行打印字数</td><td rowspan=\"2\">每页打印行数</td></tr><tr><td>含篇眉，页码</td><td>不含篇眉，页码</td></tr><tr><td>A4 （210×297）</td><td>140X260</td><td>140×240</td><td>32~34</td><td>29~31</td></tr></table></body></html>\n\n",
+        "page_idx": 2
+    },
+    {
+        "type": "table",
+        "img_path": "images/w1zvkf.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td>届别</td><td>专业：</td><td>班级：</td><td>学号：</td><td>姓名：</td><td>电话：</td></tr></table></body></html>\n\n",
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "江西财经大学现代经济管理学院论文档案袋",
+        "text_level": 1,
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "论文题目：",
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "指导教师成绩： 评阅教师成绩： 答辩成绩： 总评成绩：教学系： 指导教师姓名： 指导老师电话：",
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "论文装袋顺序如下：",
+        "page_idx": 3
+    },
+    {
+        "type": "table",
+        "img_path": "images/wozmlb.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td>序号</td><td>目录</td><td>数量</td></tr><tr><td>1</td><td>诚信承诺书</td><td></td></tr><tr><td>2</td><td>论文一稿、二稿等、定稿各一份(论文成册含以下内容)</td><td></td></tr><tr><td rowspan=\"7\">1）-7）按 顺序摆 放，必须 装订成 册，供答 辩老师答 辩时用， 答辩结束 由专人放 回文件袋</td><td>1） 论文正文封面（含题目、班级、姓名、指导教师姓名等)</td><td></td></tr><tr><td>2）中文摘要和关键词</td><td></td></tr><tr><td>3）英文摘要和关键词</td><td></td></tr><tr><td>4） 目录</td><td></td></tr><tr><td>5）正文</td><td></td></tr><tr><td>6）参考文献</td><td></td></tr><tr><td>7）致谢</td><td></td></tr><tr><td>3</td><td>答辩记录</td><td></td></tr><tr><td>4</td><td>答辩委员会评定表 (答辩结束后复印一份上交档案室存档)</td><td></td></tr><tr><td>5</td><td>其他材料</td><td></td></tr><tr><td rowspan=\"7\">(-（ 按顺序 摆放，不 需要装 订，用毕 业论文 封面包 好</td><td>a）论文(设计)选题方向审核表</td><td></td></tr><tr><td>b）文献综述</td><td></td></tr><tr><td>C）论文（设计）开题报告及任务书</td><td></td></tr><tr><td>d）论文（设计）工作中期检查表</td><td></td></tr><tr><td>e） 论文（设计）指导情况登记表（至少3次)</td><td></td></tr><tr><td>f） 指导教师评阅表</td><td></td></tr><tr><td>g）评阅教师评阅表</td><td></td></tr><tr><td colspan=\"4\">档案袋底部格式：专业班级: 学号： 姓名：</td></tr></table></body></html>\n\n",
+        "page_idx": 3
+    },
+    {
+        "type": "text",
+        "text": "13.准备答辩用论文材料：正文封面、答辩委员评定表、答辩记录表、文献综述、论文（设计）最后定稿正文。答辩结束审核、登记完成绩后，与本班论文档案一并交教务部放入论文档案库。",
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "14.上交教务部电子稿材料要求：",
+        "text_level": 1,
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "14.1 毕业论文（设计）材料名录",
+        "text_level": 1,
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "1）普通本科毕业论文（设计）  \n2）诚信承诺书  \n3）普通本科毕业论文（设计）选题方向审核表  \n4）普通本科毕业论文（设计）文献综述  \n5）普通本科毕业论文（设计）开题报告及任务书  \n6）普通本科毕业论文（设计）工作中期检查表  \n7）普通本科毕业论文（设计）指导情况登记表（至少3 次）  \n8）普通本科毕业论文（设计）指导教师评阅表  \n9）普通本科毕业论文（设计）评阅教师评阅表  \n10）普通本科毕业论文（设计）答辩委员会审定表  \n11）普通本科毕业论文（设计）答辩记录",
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "14.2 材料格式及要求",
+        "text_level": 1,
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "（1）每位学生的毕业论文及附件材料装入一个文件夹，该文件夹命名格式为：“教学系-学号-姓名”。该文件夹内含有两个word 文档，一个pdf 文档，分别是：",
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "$\\textcircled{1}$ 毕业论文（设计）文档：依次包括封面、论文题目（包括班级、姓名、指导老师姓名）、中英文摘要及关键词、目录、正文及参考文献六部分内容。毕业设计可酌情考虑。该文档命名格式“教学系-学号-姓名”。如“经济系-2101091-张萍”。毕业论文提交word 和pdf 形式电子文档各一份。",
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "$\\circled{2}$ 附件材料文档：上述1 中的2）-11）部分的附件材料依次存入该word 文档中。该文档命名格式为“教学系-学号-姓名-附件材料”。“经济系-2101091-张萍-附件材料”。毕业论文附件材料提交word 形式电子文档一份。",
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "（2）每篇毕业论文（设计）及附件材料中的要求填写的信息需填写完整。",
+        "page_idx": 4
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文规范样式",
+        "text_level": 1,
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "论文封面 （样式）",
+        "text_level": 1,
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "按照规范要求编排打印，毕业设计可参照执行。",
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/42a368.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "江西财经大学現代經濟管理学院College of Modern Economics & Management JUFE",
+        "text_level": 1,
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/s4h3b2.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "题目： $X\\times X\\times X\\times X\\times X\\times X\\times X$ ",
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "宋体 三号 行距固定值28",
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/5mhn77.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "学生姓名 $\\ X\\times\\ X\\times$ 学 号 ×××××专 业 $\\ X\\times\\ X\\times$ 届 别 $\\times\\times\\times\\times\\times$ 指导教师 $\\preceq\\times\\times\\times$ 职 称 $\\ X\\times\\ X\\times\\ X$ ",
+        "page_idx": 5
+    },
+    {
+        "type": "image",
+        "img_path": "images/mvef8w.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 5
+    },
+    {
+        "type": "text",
+        "text": "普通本科生毕业论文（设计）诚信承诺书",
+        "text_level": 1,
+        "page_idx": 6
+    },
+    {
+        "type": "table",
+        "img_path": "images/q3ldp5.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td colspan=\"2\">毕业论文（设计）题目</td><td colspan=\"4\"></td></tr><tr><td>学生姓名</td><td></td><td>学号</td><td></td><td>专业</td><td></td></tr><tr><td>指导老师</td><td colspan=\"3\"></td><td>职称</td><td></td></tr><tr><td>所在系部</td><td colspan=\"3\"></td><td>班 级</td><td></td></tr></table></body></html>\n\n",
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "诚信承诺",
+        "text_level": 1,
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "本人慎重承诺和声明：",
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "我承诺在毕业论文（设计）活动中遵守学院有关规定，恪守学术规范，在本人的毕业论文中未剽窃、抄袭他人的学术观点、思想和成果，未篡改研究数据，如有违规行为发生，我愿承担一切责任，接受学院的处理。",
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "学生（签名）：年 月 日",
+        "page_idx": 6
+    },
+    {
+        "type": "text",
+        "text": "W 论文结构",
+        "text_level": 1,
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "3.1 中文摘要",
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/fklulx.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "自20 世纪70 年代以来，以转基因技术为核心的现代生物技术产业开始蓬勃发展。它为解决人口膨胀、粮食短缺、资源匮乏、环境污染、能源危机等问题提供了契机，并可能成为21 世纪的支柱产业。",
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "随着转基因技术的迅速发展及其在农业生产应用范围的扩大，转基因农产品安全性逐渐成为人们关注的热点。与此同时，随着转基因农产品产量增加，转基因农产品也逐渐成为重要的贸易商品，进而使转基因技术安全性问题渗透到贸易领域，转基因产品安全性和贸易问题更加复杂化，引起的贸易纠纷越来越多。并随着转基因产品贸易范围扩大，国际影响也越来越大。",
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "【关键词】转基因农产品；国际贸易；商业化；技术壁垒；竞争优势",
+        "page_idx": 7
+    },
+    {
+        "type": "image",
+        "img_path": "images/3w6rcx.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 7
+    },
+    {
+        "type": "text",
+        "text": "3.2 英文摘要 ",
+        "text_level": 1,
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "小3 号Arial Black",
+        "text_level": 1,
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "Abstract ",
+        "text_level": 1,
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "The industry of contemporary biological technology, which focuses on Genetically Modified (GM) technology, has been greatly developing since the 1970s. It provides opportunities for solving the problems such as human expanding, less supplies of foodstuff, short of resources, environment pollution, energy crisis and so on. It may also become the primary industry in the 21st century. ",
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "With the rapid development of GM technology and its widely uses in agricultural production, the safety of Genetically Modified Organisms (GMOs) has become a hot topic among public. Moreover, with the yield increase of GMOs, it is becoming a crucial commodity in the international trade. Furthermore, the safety of GM technology is penetrating in the trade field, the safe issue of GMOs is getting more complicated. More trade disputes have been brought about by GMOs than before. While the GMOs range expands, its international influence is getting more considerable. ",
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "小4 号Arial Black",
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "【Key words 】GM crops; International Trade; Commercializing; Technical Barriers; Competing Superiority ",
+        "page_idx": 8
+    },
+    {
+        "type": "image",
+        "img_path": "images/xyp0rl.jpg",
+        "img_caption": [
+            "小4 号Time New Roman，固定行距22pt"
+        ],
+        "img_footnote": [],
+        "page_idx": 8
+    },
+    {
+        "type": "text",
+        "text": "4 论文目录",
+        "text_level": 1,
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 9
+    },
+    {
+        "type": "image",
+        "img_path": "images/tg4o4c.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "2 ××××× 2.1 ××××××××××××××× ×× 2.1.1×××××××××××××××××× ×× 2.2 ×××××××××××××××××× ×× ",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "3 ××××× 3.1 ×××××××××××××××××× 3.2 ×××××××××××××××××× × ",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "4 ××××× 4.1 ×××××××××××××××××× 4.2 ××××××××××××××××××× ×× ",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "5 ××××× 5.1 ××××××××××× 5.2 ×××××××××××××××× × ",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "$6x\\times x\\times x$ 6.1 ×××××××××××参考文献 ×致谢·附录A··注: 三级目录可视情况确定是否上目录",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 9
+    },
+    {
+        "type": "text",
+        "text": "5 页面设置",
+        "text_level": 1,
+        "page_idx": 10
+    },
+    {
+        "type": "image",
+        "img_path": "images/1y7lbd.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 10
+    },
+    {
+        "type": "text",
+        "text": "6 正文层次格式及其有关内容规范",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "6.1 论文(设计)标题",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "3 号宋体加粗，居中",
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/9xqvdw.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "6.2 正文层次格式 小3 号宋体加粗，居左 小4 号宋体, 固定行间距22pt",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "【示例】",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "1 全球转基因作物生产概况及中国转基因农产品贸易的发展现状",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "2004 年5 月，转基因产品阔别5 年后最终获准上市欧盟市场，世界粮农组织大力提倡各国广泛种植转基因粮食作物，掀起了转基因产品种植和贸易发展的又一悍然大波。目前，中国已成为继美国、加拿大、阿根廷之后的世界第四大转基因植物种植国，",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "4 号宋体加粗，居左 ",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "1.3 转基因农产品的贸易特征 ",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "转基因技术几乎可适用于食品生产和加工的所有领域，目前进入国际贸易的转基因产品以转基因食品为主。统计数据显示，1996 年 $\\sim2002$ 年全球基因农地种植面积增长了35 倍；2002 年全球转基因农作物的销售额是42.5 亿美元。转基因技术的商业应用显示出了惊人的发展速度。目前，转基因农产品的国际贸易呈现出以下一些特征。",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "小4 号宋体加粗，居左",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "1.3.2 大部分转基因农产品经深加工后出售",
+        "text_level": 1,
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "上述转基因农产品很少直接在国际间交易，大部分是在国内经深加工以后出售，因为深加工可以进一步提高转基因农产品的附加值，获得更好的经济效益。但在加工制造过程中，转基因农产品中所有添加的基因常常被破坏，这就使得其安全性等问题更加难以界定。",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "小4 号宋体, 固定行间距22",
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "注:凡没有标明字体的，与论文内容一致。",
+        "text_level": 1,
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "6.3 正文插图格式",
+        "text_level": 1,
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "【示例】",
+        "page_idx": 11
+    },
+    {
+        "type": "image",
+        "img_path": "images/k5akad.jpg",
+        "img_caption": [
+            "5 号宋体"
+        ],
+        "img_footnote": [],
+        "page_idx": 11
+    },
+    {
+        "type": "text",
+        "text": "6.4 正文中引用文献的脚注格式",
+        "text_level": 1,
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "【示例】",
+        "text_level": 1,
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "中国从阿根廷进口的转基因大豆也增长迅猛，由1998 年的18.77 万吨猛增到2001 年的492 万吨，增长了25 倍，同期中国进口的GMO 大豆占其出口的比重也由 $13.\\,8\\%$ 猛增至 $72\\%^{1}$ 。",
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "另外，大豆的应用非常广泛，约 $60\\%$ 的食品中含有大豆，因此，这些食品的交易也就涉及到了转基因产品的交易。",
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "",
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "6.5 正文表格格式",
+        "text_level": 1,
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "例如第一节的第一个表格可作如下标注:",
+        "page_idx": 12
+    },
+    {
+        "type": "image",
+        "img_path": "images/vlbpdd.jpg",
+        "img_caption": [
+            "表：1.1 $1996\\sim2002$ 年世界转基因作物的种植贸易情况"
+        ],
+        "img_footnote": [],
+        "page_idx": 12
+    },
+    {
+        "type": "table",
+        "img_path": "images/spce5s.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td>年度</td><td>种植面积</td><td>发展中国家所占比例（%）</td><td>允许种植的国家数</td><td>销售额 （亿美元）</td></tr><tr><td>1996</td><td>170</td><td>56</td><td>6</td><td>2.35</td></tr></table></body></html>\n\n",
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "【示例】",
+        "text_level": 1,
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "从一个社会的角度来讲，违约的心理成本是确定的，记违约的社会心理成本为 $C_{3}$ ；如果整个社会拥有一个健全的信用监测和惩罚体系，可能由于违约导致违约人得不到其他任何信用交易机会的损失预期，记为 $C_{4}$ 。 $C_{4}$ 在本质上是从属于 $C_{1}$ 的，之所以将其分开讨论是因为两者在不同的社会信用体系下是不同的。因此，贷款人是否违约决策的均衡是：",
+        "page_idx": 12
+    },
+    {
+        "type": "equation",
+        "text": "$$\n\\begin{array}{r}{R=C_{t}=W_{1}C_{1}+W_{2}C_{2}+W_{3}C_{3}+W_{4}C_{4}+\\delta}\\end{array}\n$$",
+        "text_format": "latex",
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "$W_{1}\\setminus W_{2}\\setminus W_{3}\\setminus W_{4}$ 分别为 $\\begin{array}{r}{C_{1}\\setminus\\ C_{2}\\setminus\\ C_{3}\\setminus\\ C_{4}}\\end{array}$ 的风险成本权数，不同的经济主体有不同的权重，信用投机者的心理成本系数很低。",
+        "page_idx": 12
+    },
+    {
+        "type": "text",
+        "text": "7 参考文献 ",
+        "text_level": 1,
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "小3 号宋体加粗 居中",
+        "text_level": 1,
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "参考文献",
+        "text_level": 1,
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "[1] 薛华成. 管理信息系统. 第二版. 北京: 清华大学出版社, 1993",
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "[2] xxxx [3] xxxx [4] xxxx [5] xxxx [6] xxxx ",
+        "page_idx": 13
+    },
+    {
+        "type": "image",
+        "img_path": "images/ylenqw.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "[9] F Bao, R H Deng, W Mao, et al. Efficient fail exchange protocols with off-line TTP. In: Proc of the IEEE Symposium on Security and Privacy. Oakland: IEEE Computer Press, 1998. 77-85 ",
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "[10] [11] ",
+        "page_idx": 13
+    },
+    {
+        "type": "image",
+        "img_path": "images/v003kg.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "5 号宋体，固定行间距18Pt ",
+        "page_idx": 13
+    },
+    {
+        "type": "text",
+        "text": "小3 号宋体加粗 居中",
+        "text_level": 1,
+        "page_idx": 14
+    },
+    {
+        "type": "image",
+        "img_path": "images/f3nwv6.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××× ×××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××× ×××× ",
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××× ××××××××× ",
+        "page_idx": 14
+    },
+    {
+        "type": "image",
+        "img_path": "images/xkjtav.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "小4 号宋体, 固定行间距22pt",
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "9 指导老师评语：（字体同上）",
+        "text_level": 1,
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "×××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××× ××××××××××××××××××××××××××××××××××××××××××××××××××××××××××××× ",
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "指导老师签名：",
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "日期",
+        "page_idx": 14
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）选题方向审核表",
+        "text_level": 1,
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "(教师及学生拟选题方向用)",
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "班级： 时间： 年 月 日",
+        "page_idx": 15
+    },
+    {
+        "type": "table",
+        "img_path": "images/lvxs3x.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            "注：选题来源：A 为指导教师的科研课题，B 为企事业单位委托课题，C 教学研究课题，D 为教师或学生富有创新和实际意义的自拟课题。请在对应的□内打“√”。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td rowspan=\"4\">课 题 情 况</td><td>题目名称</td><td colspan=\"4\">红级： 的可： 工</td></tr><tr><td>选题性质</td><td colspan=\"3\">A．理论性研究B．应用性研究 C．应用性设计</td><td>D.其它</td></tr><tr><td>教师姓名</td><td colspan=\"2\"></td><td>联系电话</td><td></td></tr><tr><td>选题来源</td><td colspan=\"2\">A. B. C. D.口</td><td>是否与毕业实习结 合</td><td></td></tr><tr><td></td><td>成果类别 A.论文</td><td colspan=\"4\">B.设计（创作、演出）C.其它（如案例分析、调查报告等)</td></tr><tr><td>主要 研究 内容</td><td colspan=\"5\"></td></tr><tr><td>教研 室 审题 意见</td><td colspan=\"5\">负责人: 年月日</td></tr><tr><td>教学 系部 审批 意见</td><td colspan=\"5\">年 月 日</td></tr></table></body></html>\n\n",
+        "page_idx": 15
+    },
+    {
+        "type": "text",
+        "text": "级 专业普通本科毕业论文（设计）选题方向指南",
+        "text_level": 1,
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "（教学系（部）汇总选题方向用）",
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "专业教研室：",
+        "page_idx": 16
+    },
+    {
+        "type": "table",
+        "img_path": "images/24u9yp.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td>序号</td><td>题 目</td><td>主要研究内容</td><td>选题来源</td><td>拟题单位或教师</td><td>电话</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></body></html>\n\n",
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "注：拟题单位指教研室教学系（部）。",
+        "page_idx": 16
+    },
+    {
+        "type": "text",
+        "text": "系（部）普通本科毕业论文（设计）选题汇总表",
+        "text_level": 1,
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "（学生选题确定后教学系（部）汇总用）",
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "专业：",
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "填表时间： 年月日",
+        "page_idx": 17
+    },
+    {
+        "type": "table",
+        "img_path": "images/9svz9e.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            "说明：⑴本表由各系（部）负责填写。一式二份，其中一份交教务部、一份教学系（部）存底。⑵选题来源：A 为指导教师的科研课题，B 为企事业单位委托课题，C 教学研究课题，D 为教师或学生富有创新和实际意义的自拟课题。请在对应的栏内打“ $\\surd$ ”。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td rowspan=\"2\">序</td><td rowspan=\"2\">题目名称</td><td colspan=\"3\">学生</td><td colspan=\"2\">指导教师</td><td rowspan=\"2\">成果类别</td><td colspan=\"4\">选题来源</td><td rowspan=\"2\">起止 时间</td><td rowspan=\"2\">I 实验、 上机</td></tr><tr><td>学号</td><td>姓名</td><td>班级</td><td>姓名 职称</td><td>设计 论文</td><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><td>号</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>时数</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></body></html>\n\n",
+        "page_idx": 17
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）文献综述的写作要求",
+        "text_level": 1,
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "为了进一步强化学生搜集文献资料的能力，提高学生对文献资料的归纳、分析、综合运用能力，从2004 级普通本科学生开始，实施文献综述写作制度。为进一步规范文献综述的写作，现将有关要求明确如下：",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "一、撰写文献综述的基本要求",
+        "text_level": 1,
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "文献综述是针对某一研究领域或专题搜集大量文献资料的基础上，就国内外在该领域或专题的主要研究成果、最新进展、研究动态、前沿问题等进行综合分析而写成的、能比较全面的反映相关领域或专题历史背景、前人工作、争论焦点、研究现状和发展前景等内容的综述性文章。“综”是要求对文献资料进行综合分析、归纳整理，使材料更精练明确、更有逻辑层次；“述”就是要求对综合整理后的文献进行比较专门的、全面的、深入的、系统的评述。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "二、撰写文献综述的基本注意事项",
+        "text_level": 1,
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "1、文献综述是一篇相对独立的综述性学术报告，包括题目、前言、正文、总结等几个部分。题目：一般应直接采用《文献综述》作为标题，经指导教师批准也可以所研究题目或主要论题加“文献综述”的方式作为标题。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "前言：点明毕业论文（设计）的论题、学术意义以及其与所阅读文献的关系，简要说明文献收集的目的、重点、时空范围、文献种类、核心刊物等方面的内容。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "正文：无固定格式，文献综述在逻辑上要合理，可以按文献与毕业论文（设计）主题的关系由远而近进行综述，也可以按年代顺序综述，也可按不同的问题进行综述，还可按不同的观点进行比较综述。总之要根据毕业论文（设计）的具体情况撰写，对毕业论文（设计）所采用的全部参考文献分类、归纳、分析、比较、评述，应特别注意对主流、权威文献学术成果的引用和评述，注意发现已有成果的不足。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "结论：对全文的评述做出简明扼要的总结，重点说明对毕业论文（设计）具有启示、借鉴或作为毕业论文（设计）重要论述依据的相关文献已有成果的学术意义、应用价值和不足，提出自己的研究目标。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "2．要围绕毕业论文主题对文献的各种观点作比较分析，不要教科书式地将与研究课题有关的理论和学派观点简要地汇总陈述一遍。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "3．评述（特别是批评前人不足）时，要引用原作者的原文（防止对原作者论点的误解），不要贬低别人抬高自己，不能从二手材料来判定原作者的“错误”。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "4．文献综述结果要说清前人工作的不足，衬托出作进一步研究的必要性和理论价值。",
+        "page_idx": 18
+    },
+    {
+        "type": "text",
+        "text": "5．采用了文献中的观点和内容应注明来源，模型、图表、数据应注明出处，不要含糊不清。6．文献综述最后要有简要总结，并能准确地反映主题内容，表明前人为该领域研究打下的工作基础。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "7．所有提到的参考文献都应和所毕业论文（设计）研究问题直接相关。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "8．文献综述所用的文献，与毕业设计（论文）的论题直接相关，与毕业论文（设计）的参考文献数量完全一致；重要论点、论据不得以教材、非学术性文献、未发表文献作为参考文献，应主要选自学术期刊或学术会议的文章，其次是教科书或其他书籍。至于大众传播媒介如报纸、广播、通俗杂志中的文章，一些数据、事实可以引用，但其中的观点不能作为论证问题的依据。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "三、撰写文献综述的其他事项",
+        "text_level": 1,
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "1.一篇毕业论文（设计）应完成一篇文献综述，参考文献的引用数量原则上不少于15 篇，其中外文文献不少于3 篇，字数不少于2000 字，并按规范格式附于毕业论文（设计）开题报告之前。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "2.文献综述的撰写格式参见《江西财经大学现代经济管理学院普通本科毕业论文（设计）写作规范》的基本要求。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "3.文献综述与毕业论文(设计)同为学生毕业资格审核的基本文献，为永久性保存文档，学生应同时提供纸质及电子文档。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "4.文献综述的成绩占毕业论文（设计）成绩的 $10\\%$ 。",
+        "page_idx": 19
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）文献综述的样式",
+        "text_level": 1,
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "一、封面样式",
+        "text_level": 1,
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "江西财经大学现代经济管理学院",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文(设计)文献综述",
+        "text_level": 1,
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "论文(设计)题目 ×××××××××××",
+        "page_idx": 20
+    },
+    {
+        "type": "table",
+        "img_path": "images/vi399g.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td rowspan=\"2\">学生姓名 专 业</td><td>XXXX</td><td rowspan=\"2\">学 届</td><td rowspan=\"2\">号 别</td><td>XXXX</td></tr><tr><td>XXXX</td><td>XXXX</td></tr><tr><td>指导教师</td><td>XXXX</td><td>职</td><td>称</td><td>XXXX</td></tr><tr><td>完成日期</td><td>二O</td><td>年</td><td>月</td><td>日</td></tr></table></body></html>\n\n",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "二、文献综述字体样式",
+        "page_idx": 20
+    },
+    {
+        "type": "image",
+        "img_path": "images/nv0khk.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 20
+    },
+    {
+        "type": "image",
+        "img_path": "images/vxamln.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "小3 号宋体加粗，居左前言",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "小4 号宋体, 固定行间距22pt",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "本毕业设计（论文）题目是《脱绒棉种分选控制系统设计》，颜色分选技术是基于物体表面颜色特性差异，根据光电技术原理，实现在大量散装产品中将不同颜色的或感受病虫害的个体（球、块或颗粒）以及外来夹杂物捡出并分离……",
+        "page_idx": 20
+    },
+    {
+        "type": "image",
+        "img_path": "images/3etsg8.jpg",
+        "img_caption": [],
+        "img_footnote": [],
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "正文",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "1. 国内外颜色分选技术的研究现状及存在问题",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "国外的颜色分选技术起步较早并得到广泛的应用。主要有以下分选对象：干燥的农产品如稻米（包括糙米、大米、香米等）、豆类……",
+        "page_idx": 20
+    },
+    {
+        "type": "text",
+        "text": "1.1 光电分选技术小4 号宋体加粗，居左小3 号宋体加粗，居左",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "结论",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "该课题的提出为解决兵团日益突出的“红种”问题提供了一个科学的可行的试验研究方法，并且研制出相应的设备，它可以解决……",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "指导教师评分（百分制）：",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "（文献综述低于70 的，不得开题）",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "指导教师：",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "年月日",
+        "page_idx": 21
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）开题报告及任务书",
+        "text_level": 1,
+        "page_idx": 22
+    },
+    {
+        "type": "table",
+        "img_path": "images/t5fxju.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td colspan=\"4\">论义（设计）题目</td></tr><tr><td>学生姓名</td><td colspan=\"2\">专业班级 学号</td></tr><tr><td>指导教师 1.选题目的和意义：</td><td>职称</td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td>2.主要研究内容(含论文提纲)：</td><td colspan=\"2\"></td></tr></table></body></html>\n\n",
+        "page_idx": 22
+    },
+    {
+        "type": "table",
+        "img_path": "images/q19u6r.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            ""
+        ],
+        "table_body": "\n\n<html><body><table><tr><td>3.完成论文（设计）的条件、方法及措施，包括实验设计、调研计划、资料收集、参考文 献等内容：</td></tr><tr><td>4.论文（设计）的进程安排： 5.指导教师意见及建议：</td></tr><tr><td>是否同意开题 指导教师签字： 年月日 署音风 否则不得开题</td></tr></table></body></html>\n\n",
+        "page_idx": 23
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）工作中期检查表",
+        "text_level": 1,
+        "page_idx": 24
+    },
+    {
+        "type": "text",
+        "text": "系（部） 专业 年级 ",
+        "page_idx": 24
+    },
+    {
+        "type": "table",
+        "img_path": "images/469frf.jpg",
+        "table_caption": [],
+        "table_footnote": [],
+        "table_body": "\n\n<html><body><table><tr><td colspan=\"9\">论文（设计）题目</td></tr><tr><td>学生姓名</td><td colspan=\"2\"></td><td>专业班级</td><td colspan=\"2\"></td><td>学号</td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\">指导教师</td><td colspan=\"3\"></td><td colspan=\"2\">联系电话</td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\">选题是否有变化</td><td colspan=\"2\">如有，请 填写原因</td><td colspan=\"4\"></td></tr><tr><td colspan=\"2\">是否一人一题</td><td colspan=\"2\">是否进行了开题报告</td><td></td><td colspan=\"3\">是否进行了文献调研</td><td></td></tr><tr><td colspan=\"2\">拟解决的关键问题</td><td colspan=\"6\"></td></tr><tr><td colspan=\"9\">论文（设计）进度情况：</td></tr><tr><td colspan=\"2\">提前完成</td><td>正常进行</td><td colspan=\"3\">延期滞后 (请写出原因)</td><td colspan=\"2\"></td></tr><tr><td colspan=\"9\">工作态度情况（学生对毕业论文（设计）的认真程度、纪律及出勤情况)：</td></tr><tr><td>认真</td><td colspan=\"2\">较认真</td><td colspan=\"2\">一般</td><td colspan=\"2\">不认真</td><td></td></tr><tr><td colspan=\"9\">指导教师工作情况(指导教师履行职责、指导学生记录)</td></tr><tr><td colspan=\"6\">认真 较认真 ■一般</td><td colspan=\"2\"></td><td>不认真</td></tr><tr><td colspan=\"6\">中期质量评价（学生已完成部分的工作质量情况)：</td><td colspan=\"3\"></td></tr><tr><td>好</td><td></td><td>中</td><td>口 差</td><td>年</td><td>负责人(签名): 月</td><td colspan=\"2\">日</td></tr><tr><td colspan=\"6\">教学系（部）的意见</td></tr></table></body></html>\n\n",
+        "page_idx": 24
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文（设计）指导情况登记表",
+        "text_level": 1,
+        "page_idx": 25
+    },
+    {
+        "type": "text",
+        "text": "（学生、指导教师用）",
+        "page_idx": 25
+    },
+    {
+        "type": "table",
+        "img_path": "images/fm97n5.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            "注：论文指导情况登记表至少要有3 次。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td>题目</td><td colspan=\"8\"></td></tr><tr><td>学生姓名</td><td></td><td>专业班级</td><td colspan=\"2\"></td><td colspan=\"2\">学号</td><td colspan=\"2\"></td></tr><tr><td>指导教师</td><td></td><td>联系电话</td><td></td><td colspan=\"2\">指导次数</td><td></td><td></td><td>第次</td></tr><tr><td>学生求教 内容</td><td colspan=\"6\"></td></tr><tr><td>指导方式</td><td colspan=\"6\">面授 电子邮件 电话、传真 其它口</td></tr><tr><td colspan=\"6\">教师指导内容：</td></tr><tr><td colspan=\"6\"></td></tr><tr><td colspan=\"6\" rowspan=\"8\"></td><td rowspan=\"8\"></td></tr><tr><td></td></tr><tr><td colspan=\"3\"></td></tr><tr><td colspan=\"5\"></td></tr><tr><td colspan=\"4\">指导教师(签名)： 年 月 日</td></tr><tr><td colspan=\"4\">落实情况：</td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\">学生签名:</td></tr><tr><td colspan=\"4\"></td></tr><tr><td colspan=\"4\">年 月 日</td></tr></table></body></html>\n\n",
+        "page_idx": 25
+    },
+    {
+        "type": "table",
+        "img_path": "images/qtc4ei.jpg",
+        "table_caption": [
+            "普通本科毕业论文指导教师评阅表"
+        ],
+        "table_footnote": [
+            "注：优秀 $(100>\\times\\geqslant90)$ )、良好 $(90>\\times\\geqslant80)$ )、中等 $\\overline{{(80>\\times\\geqslant70)}}$ )、及格 $(70>\\times\\geqslant60)$ )不及格 $(\\times\\!<\\!60)$ 。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td colspan=\"6\">题目</td></tr><tr><td colspan=\"2\">教学系（部)</td><td>专业班级</td><td></td><td>学生姓名</td><td colspan=\"2\"></td></tr><tr><td colspan=\"5\">评分项目</td><td>分值</td><td>得分</td></tr><tr><td colspan=\"5\">学习态度认真、遵守纪律、恪守学术规范</td><td></td><td></td></tr><tr><td rowspan=\"3\">工作 表现 10%</td><td colspan=\"5\">认真开展实验、调研工作，数据真实可靠</td><td rowspan=\"3\">10</td></tr><tr><td colspan=\"5\">虚心接受指导，认真求教</td></tr><tr><td colspan=\"5\">选题符合专业培养目标，体现综合训练基本要求</td></tr><tr><td rowspan=\"4\">选题 质量 15% 文献 综述 10%</td><td colspan=\"3\">题目难易度 题目工作量</td><td></td><td rowspan=\"3\">15 10</td><td rowspan=\"3\"></td></tr><tr><td colspan=\"3\">理论意义或实际价值 能较全面的综述与本选题有关的主流学派，主要学术观点和成果，及其主要学术</td><td></td></tr><tr><td colspan=\"3\" rowspan=\"2\">贡献和存在的不足 文献综述写作规范、逻辑合理，篇幅符合要求</td><td></td></tr><tr><td rowspan=\"2\">主要阅读参考文献不少于15篇，其中外文不少于3篇</td><td rowspan=\"2\"></td></tr><tr><td rowspan=\"3\">摘要 5%</td><td colspan=\"3\">中文摘要能对全文进行简练的概括，语法正确，文句流畅</td><td></td><td rowspan=\"3\">5</td><td rowspan=\"3\"></td></tr><tr><td colspan=\"2\"></td><td></td><td></td></tr><tr><td colspan=\"2\">研究方法、研究解决的问题，研究的结论（结果）明确 英文摘能与中文摘要一致，符合英语规范</td><td></td><td></td><td rowspan=\"5\"></td><td rowspan=\"5\"></td></tr><tr><td rowspan=\"6\">能力 水平 25% 成果 质量</td><td colspan=\"3\">综合运用知识能力</td><td></td><td rowspan=\"6\">35</td><td rowspan=\"6\">25</td></tr><tr><td colspan=\"2\">研究方案的设计能力</td><td></td></tr><tr><td colspan=\"2\">研究方法和手段的运用能力 外文应用能力</td></tr><tr><td colspan=\"2\" rowspan=\"4\">文题相符 写作水平 写作规范</td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\"></td></tr><tr><td colspan=\"2\" rowspan=\"2\">篇幅</td></tr><tr><td colspan=\"2\">35% 成果的理论或实际价值</td></tr><tr><td colspan=\"2\" rowspan=\"2\"></td><td colspan=\"2\">综合运用知识能力</td><td></td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td colspan=\"2\">毕业论文评阅成绩（百分制）综合得分</td></tr><tr><td colspan=\"2\">指 导 教</td><td colspan=\"3\" rowspan=\"3\"></td><td rowspan=\"3\"></td><td rowspan=\"6\"></td><td rowspan=\"10\"></td></tr><tr><td rowspan=\"4\">师 评 语</td></tr><tr><td></td></tr><tr><td colspan=\"2\">是否同意答辩： 指导教师签名：</td><td></td></tr><tr><td colspan=\"2\"></td><td></td><td colspan=\"2\">年月 日</td></tr></table></body></html>\n\n",
+        "page_idx": 26
+    },
+    {
+        "type": "table",
+        "img_path": "images/luf3h9.jpg",
+        "table_caption": [
+            "普通本科毕业设计指导教师评阅表"
+        ],
+        "table_footnote": [
+            "注：优秀 $(100\\!>\\!\\times\\!\\geqslant\\!90)$ )、良好 $(90>\\times\\geqslant80)$ )、中等 $^{\\leftmoon}\\mathrm{80}\\!>\\!\\times\\!\\gtrless\\!70\\right)$ )、及格 $(70>\\times\\geqslant60)$ )、不及格 $\\langle\\times\\!<\\!60\\rangle$ 。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td>题目</td><td colspan=\"6\"></td></tr><tr><td>教学系 （部）</td><td></td><td>专业班级</td><td></td><td>学生姓名</td><td colspan=\"2\"></td></tr><tr><td></td><td colspan=\"4\">评分项目</td><td colspan=\"2\">分值</td></tr><tr><td>工作 学习态度认真、遵守纪律、恪守学术规范</td><td colspan=\"4\"></td><td rowspan=\"2\">10</td><td rowspan=\"2\">得分</td></tr><tr><td rowspan=\"3\">表现 10%</td><td colspan=\"5\">认真开展实验、调研工作，数据真实可靠</td></tr><tr><td colspan=\"5\">虚心接受指导，认真求教</td><td rowspan=\"2\"></td></tr><tr><td colspan=\"5\">选题符合专业培养目标，体现综合训练基本要求</td></tr><tr><td rowspan=\"3\">选题 质量 15%</td><td colspan=\"5\">题目难易度</td><td rowspan=\"3\">15</td></tr><tr><td colspan=\"5\">题目工作量</td></tr><tr><td colspan=\"5\">理论意义或实际价值</td></tr><tr><td rowspan=\"3\">文献 综述 10%</td><td colspan=\"5\">能较全面综述与本选题有关的主流流派的设计思想和发展趋势，主要产品的设</td><td rowspan=\"3\">10</td></tr><tr><td colspan=\"5\">计技术或表现手法、产品的特点和设计、应用效果，及其优缺点的对比分析等 主要阅读参考文献不少于15篇，其中外文不少3篇</td></tr><tr><td colspan=\"5\">文献综述写作规范、逻辑合理，篇幅符合要求</td></tr><tr><td rowspan=\"3\">摘要 5%</td><td colspan=\"5\">中文摘要能对全文进行简练的概括，语法正确，文句流畅</td><td rowspan=\"7\"></td></tr><tr><td>研究方法、研究解决的问题，研究的结论（结果）明确 英文摘能与中文摘要一致，符合英语规范</td><td></td><td></td><td>5</td><td rowspan=\"6\"></td></tr><tr><td>综合运用知识的能力（设计涉及学科范围，内容深广度及问题难易度) 实验（设计）能力</td><td></td><td></td><td></td><td rowspan=\"5\">60</td></tr><tr><td colspan=\"5\">计算能力 (数据运算与处理能力等) 外文应用能力</td></tr><tr><td colspan=\"5\">毕业 计算机应用能力</td></tr><tr><td rowspan=\"2\">设计 质量 60% 设计的实用性与科学性</td><td rowspan=\"2\">对实验结果的分析能力（或综合分析能力、技术经济分析能力） 插图（或图纸）质量</td><td rowspan=\"2\"></td><td rowspan=\"2\"></td></tr><tr><td></td></tr><tr><td></td><td>设计说明书撰写水平</td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td colspan=\"2\"></td></tr><tr><td>语</td><td>创见性（只分“有”或“无”)</td><td>设计规范化程度 (设计栏目齐全合理等)</td><td></td><td></td><td colspan=\"2\"></td></tr><tr><td colspan=\"5\">毕业论文评阅成绩（百分制）综合得分</td><td colspan=\"2\">年月日</td></tr><tr><td>指 导 教 师 评</td><td colspan=\"5\">是否同意答辩： 指导教师签名：</td></tr></table></body></html>\n\n",
+        "page_idx": 27
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业论文评阅教师评阅表",
+        "text_level": 1,
+        "page_idx": 28
+    },
+    {
+        "type": "table",
+        "img_path": "images/s0hmri.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            "注：优秀 $(100\\!>\\!\\times\\!\\geqslant\\!90)$ )、良好 $(90>\\times\\geqslant80$ )、中等 $(80>x\\geqslant70)$ 、及格( $70\\!>\\!\\times\\!\\geq\\!60\\!)$ 、不及格 $(\\times\\!<\\!60)$ 。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td colspan=\"2\"></td><td></td><td></td><td></td><td></td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">学生姓名</td><td></td><td>学号</td><td></td><td>专业班级</td><td colspan=\"3\"></td></tr><tr><td colspan=\"2\">毕业论文题目</td><td colspan=\"7\"></td></tr><tr><td rowspan=\"4\">选题 质量 25%</td><td></td><td colspan=\"5\">评 价  项</td><td>分值</td><td>得分</td></tr><tr><td>01</td><td colspan=\"5\">选题符合专业培养目标，体现综合训练基本要求</td><td rowspan=\"5\">25</td><td rowspan=\"5\"></td></tr><tr><td>02</td><td colspan=\"5\">题目难易度</td></tr><tr><td>03</td><td>题目工作量</td><td colspan=\"5\"></td></tr><tr><td>04</td><td colspan=\"5\">理论意义或实际价值</td></tr><tr><td rowspan=\"3\">文献 综述 10%</td><td>05</td><td colspan=\"5\">能较全面的综述与本选题有关的主流学派，主要学术观点和成果，及其主要学 术贡献和存在的不足</td><td rowspan=\"3\">10</td></tr><tr><td>06</td><td colspan=\"5\">文献综述写作规范、逻辑合理，篇幅符合要求</td></tr><tr><td></td><td>07</td><td colspan=\"4\">主要阅读参考文献不少于15篇，其中外文不少于3篇</td></tr><tr><td rowspan=\"2\">摘要 5%</td><td>08</td><td colspan=\"5\">中文摘要能对全文进行简练的概括，语法正确，文句流畅</td><td rowspan=\"2\">5</td><td rowspan=\"2\"></td></tr><tr><td></td><td></td><td>研究方法、研究解决的问题，研究的结论（结果）明确</td><td colspan=\"3\"></td></tr><tr><td rowspan=\"4\">能力 水平 30%</td><td>09 10</td><td></td><td colspan=\"5\"></td><td rowspan=\"5\">30</td><td rowspan=\"5\"></td></tr><tr><td>11</td><td colspan=\"5\">综合运用知识能力</td></tr><tr><td>12</td><td colspan=\"5\">研究方案的设计能力</td></tr><tr><td>13</td><td>研究方法和手段的运用能力</td><td colspan=\"4\"></td></tr><tr><td rowspan=\"4\">成果 质量 30%</td><td>14</td><td colspan=\"5\">外文应用能力 文题相符</td><td rowspan=\"5\">30</td><td rowspan=\"5\"></td></tr><tr><td>15</td><td colspan=\"5\">写作水平</td></tr><tr><td>16</td><td colspan=\"5\">写作规范</td></tr><tr><td>17</td><td>篇幅</td><td colspan=\"4\"></td></tr><tr><td></td><td>18</td><td colspan=\"5\">成果的理论或实际价值 (百分制）</td><td colspan=\"2\"></td></tr><tr><td colspan=\"8\"></td></tr></table></body></html>\n\n",
+        "page_idx": 28
+    },
+    {
+        "type": "text",
+        "text": "普通本科毕业设计评阅教师评阅表",
+        "text_level": 1,
+        "page_idx": 29
+    },
+    {
+        "type": "table",
+        "img_path": "images/2xflzk.jpg",
+        "table_caption": [],
+        "table_footnote": [
+            "注：优秀 $(100>\\times\\geqslant90)$ )、良好 $(90>\\times\\geqslant80)$ )、中等 $(80>x\\geqslant70)$ )、及格( $(70>x\\geqslant60)$ )、不及格 $(\\times\\!<\\!60)$ 。"
+        ],
+        "table_body": "\n\n<html><body><table><tr><td colspan=\"2\">学生姓名</td><td></td><td>学号</td><td></td><td>专业班级</td><td colspan=\"2\"></td></tr><tr><td colspan=\"2\"></td><td colspan=\"6\"></td></tr><tr><td colspan=\"3\">毕业设计题目</td><td colspan=\"4\"></td></tr><tr><td rowspan=\"4\">选题 质量 25%</td><td>01</td><td colspan=\"4\">评价项目</td><td rowspan=\"4\">分值」得分</td></tr><tr><td></td><td colspan=\"3\">选题符合专业培养目标，体现综合训练基本要求</td></tr><tr><td>02</td><td colspan=\"3\">题目难易度 25</td></tr><tr><td>03 04</td><td colspan=\"4\">题目工作量</td></tr><tr><td rowspan=\"3\">文献 综述 10%</td><td>05</td><td colspan=\"4\">题目与生产、科研、实验室建设等实际的结合程度 能较全面综述与本选题有关的主流流派的设计思想和发展趋势，主要产品的</td><td rowspan=\"3\">10</td></tr><tr><td>析等</td><td colspan=\"4\">设计技术或表现手法、产品的特点和设计、应用效果，及其优缺点的对比分</td></tr><tr><td>06</td><td colspan=\"4\">主要阅读参考文献不少于15篇，其中外文不少于3篇</td></tr><tr><td rowspan=\"4\">摘要 5%</td><td>07 08</td><td colspan=\"4\">文献综述写作规范、逻辑合理，篇幅符合要求</td><td rowspan=\"2\">5</td></tr><tr><td></td><td colspan=\"4\">中文摘要能对全文进行简练的概括，语法正确，文句流畅</td></tr><tr><td rowspan=\"10\">毕业</td><td>09 10</td><td colspan=\"3\">研究方法、研究解决的问题，研究的结论（结果）明确 综合运用知识的能力（设计涉及学科范围，内容深广度及问题难易度）</td><td rowspan=\"9\"></td></tr><tr><td>11</td><td colspan=\"3\">实验（设计）能力</td></tr><tr><td>12</td><td colspan=\"3\">计算能力 (数据运算与处理能力等)</td></tr><tr><td>13</td><td colspan=\"3\">外文应用能力</td></tr><tr><td>14 设计</td><td colspan=\"3\">计算机应用能力</td><td rowspan=\"6\">60</td></tr><tr><td>15</td><td colspan=\"2\">对实验结果的分析能力（或综合分析能力、技术经济分析能力）</td></tr><tr><td>质量 16</td><td colspan=\"3\">插图（或图纸）质量</td></tr><tr><td>60% 17</td><td colspan=\"3\">设计说明书撰写水平</td></tr><tr><td>18</td><td colspan=\"3\">设计的实用性与科学性</td></tr><tr><td>19</td><td colspan=\"3\">设计规范化程度 （设计栏目齐全合理等）</td></tr><tr><td>20</td><td colspan=\"5\">创见性（只分“有”或“无”)</td></tr><tr><td colspan=\"5\">毕业设计评阅成绩 (百分制)</td><td colspan=\"2\">毕业设计完成的质量和在完成过程中学生所表现出的思考能力、表达能力、创新能力情况；③对毕业设计的文</td></tr><tr><td colspan=\"8\">献综述、开题、摘要、论点、论据、论证情况；(4设计的结构、格式情况等。)</td></tr><tr><td colspan=\"5\">是否同意答辩： 评阅教师签名： 年 月 日</td></tr></table></body></html>\n\n",
+        "page_idx": 29
+    }
+]
