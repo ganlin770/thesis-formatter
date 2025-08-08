@@ -1,0 +1,188 @@
+{
+  "main": {
+    "id": "73190f5e10e273ba",
+    "type": "split",
+    "children": [
+      {
+        "id": "cba673df18256663",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fb779bb7227172e3",
+            "type": "leaf",
+            "state": {
+              "type": "excalidraw",
+              "state": {
+                "file": "Excalidraw/Drawing 2025-08-05 06.51.17.excalidraw.md"
+              },
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2025-08-05 06.51.17.excalidraw"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "5e93b57aec8e8754",
+    "type": "split",
+    "children": [
+      {
+        "id": "7d0a2e15930cc3ac",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "53eea03d0698f43d",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "959e85fbbc9d78b3",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "03f7275eedfecf01",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "73077aed16b44f47",
+    "type": "split",
+    "children": [
+      {
+        "id": "e8561343d37b349d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0480e76cbf7472ce",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "a8679cbc7420c075",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "0268346963b134e5",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "1c87af97c50b55b7",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "obsidian-excalidraw-plugin:新建绘图文件": false
+    }
+  },
+  "active": "fb779bb7227172e3",
+  "lastOpenFiles": [
+    "Excalidraw/Drawing 2025-08-05 06.51.17.excalidraw.md",
+    "Excalidraw",
+    "ESG驱动下饮料公司企业绩效管理研究_硕士学位论文.md",
+    "ESG_Beverage_Industry_Research_Report.md",
+    "论文.md",
+    "sub_tasks/论文.md",
+    "双甲方管理模式说明.md",
+    "双甲方责任分工图.excalidraw",
+    "双甲方店面租赁合同（精简版）.docx",
+    "店面租赁合同模板（正常竞得）行政事业单位(1)_MinerU__20250728023908.md",
+    "双甲方店面租赁合同（精简版）.md",
+    "租金收缴流程图说明.md",
+    "双甲方店面租赁合同完整版.md",
+    "双甲方租赁合同风险控制体系.md",
+    "双甲方租金收缴财务管理流程.md",
+    "双甲方店面租赁合同模板大纲.md",
+    "双甲方店面租赁合同模板（最终版）.md",
+    "甲方责任与义务条款.md"
+  ]
+}

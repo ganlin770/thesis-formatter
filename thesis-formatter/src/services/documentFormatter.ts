@@ -423,10 +423,10 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
               right: 200
             },
             borders: {
-              top: { style: BorderStyle.DASHED, size: 2, color: "666666" },
-              bottom: { style: BorderStyle.DASHED, size: 2, color: "666666" },
-              left: { style: BorderStyle.DASHED, size: 2, color: "666666" },
-              right: { style: BorderStyle.DASHED, size: 2, color: "666666" }
+              top: { style: BorderStyle.SINGLE, size: 6, color: "000000" },
+              bottom: { style: BorderStyle.SINGLE, size: 6, color: "000000" },
+              left: { style: BorderStyle.SINGLE, size: 6, color: "000000" },
+              right: { style: BorderStyle.SINGLE, size: 6, color: "000000" }
             },
             width: { size: 1200, type: WidthType.DXA }
           })
@@ -532,7 +532,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
             ],
             borders: {
               top: { style: BorderStyle.NONE },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
+              bottom: { style: BorderStyle.SINGLE, size: 4 },
               left: { style: BorderStyle.NONE },
               right: { style: BorderStyle.NONE }
             },
@@ -574,7 +574,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
             ],
             borders: {
               top: { style: BorderStyle.NONE },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
+              bottom: { style: BorderStyle.SINGLE, size: 4 },
               left: { style: BorderStyle.NONE },
               right: { style: BorderStyle.NONE }
             },
@@ -619,7 +619,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
             ],
             borders: {
               top: { style: BorderStyle.NONE },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
+              bottom: { style: BorderStyle.SINGLE, size: 4 },
               left: { style: BorderStyle.NONE },
               right: { style: BorderStyle.NONE }
             }
@@ -659,7 +659,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
             ],
             borders: {
               top: { style: BorderStyle.NONE },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
+              bottom: { style: BorderStyle.SINGLE, size: 4 },
               left: { style: BorderStyle.NONE },
               right: { style: BorderStyle.NONE }
             }
@@ -703,7 +703,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
             ],
             borders: {
               top: { style: BorderStyle.NONE },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
+              bottom: { style: BorderStyle.SINGLE, size: 4 },
               left: { style: BorderStyle.NONE },
               right: { style: BorderStyle.NONE }
             }
@@ -743,7 +743,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Paragraph[] {
             ],
             borders: {
               top: { style: BorderStyle.NONE },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
+              bottom: { style: BorderStyle.SINGLE, size: 4 },
               left: { style: BorderStyle.NONE },
               right: { style: BorderStyle.NONE }
             }
@@ -813,10 +813,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 2 },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
-              left: { style: BorderStyle.SINGLE, size: 2 },
-              right: { style: BorderStyle.SINGLE, size: 2 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             },
             columnSpan: 4
           })
@@ -839,10 +839,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -859,10 +859,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 2 },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
-              left: { style: BorderStyle.SINGLE, size: 2 },
-              right: { style: BorderStyle.SINGLE, size: 2 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             },
             columnSpan: 3
           })
@@ -885,10 +885,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -905,10 +905,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -925,10 +925,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -945,10 +945,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           })
         ]
@@ -970,10 +970,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -990,10 +990,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -1010,10 +1010,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -1030,10 +1030,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           })
         ]
@@ -1055,10 +1055,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -1075,10 +1075,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -1095,10 +1095,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -1115,10 +1115,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           })
         ]
@@ -1140,10 +1140,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 1 },
-              bottom: { style: BorderStyle.SINGLE, size: 1 },
-              left: { style: BorderStyle.SINGLE, size: 1 },
-              right: { style: BorderStyle.SINGLE, size: 1 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             }
           }),
           new TableCell({
@@ -1160,10 +1160,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 2 },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
-              left: { style: BorderStyle.SINGLE, size: 2 },
-              right: { style: BorderStyle.SINGLE, size: 2 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             },
             columnSpan: 3
           })
@@ -1232,10 +1232,10 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Paragraph[] {
               })
             ],
             borders: {
-              top: { style: BorderStyle.SINGLE, size: 2 },
-              bottom: { style: BorderStyle.SINGLE, size: 2 },
-              left: { style: BorderStyle.SINGLE, size: 2 },
-              right: { style: BorderStyle.SINGLE, size: 2 }
+              top: { style: BorderStyle.SINGLE, size: 6 },
+              bottom: { style: BorderStyle.SINGLE, size: 6 },
+              left: { style: BorderStyle.SINGLE, size: 6 },
+              right: { style: BorderStyle.SINGLE, size: 6 }
             },
             columnSpan: 4
           })

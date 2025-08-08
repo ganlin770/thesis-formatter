@@ -1,0 +1,61 @@
+{
+  "name": "公文格式自动转换工具",
+  "description": "专业的公文格式自动转换Web应用，支持Word文档上传和智能格式识别",
+  "version": "1.1.0",
+  "type": "static",
+  "framework": "html",
+  "build": {
+    "command": "",
+    "directory": "./",
+    "outputDirectory": "./"
+  },
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "**/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "**/*.js",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "**/*.css",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/css; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "features": {
+    "compress": true,
+    "gzip": true,
+    "brotli": true
+  },
+  "environment": "production",
+  "domains": [],
+  "ssl": {
+    "auto": true
+  }
+}

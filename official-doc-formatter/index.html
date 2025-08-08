@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公文格式自动转换工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>公文格式自动转换工具</h1>
+            <p>一键转换为标准公文格式</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>输入内容</h2>
+                
+                <!-- 智能文档上传功能（Word + 图片 + AI分析） -->
+                <div class="smart-upload-section">
+                    <h3>🤖 智能文档处理中心</h3>
+                    <p class="section-description">上传Word文档或图片，自动进行DeepSeek R1智能分析和格式转换</p>
+                    <div class="form-group">
+                        <label for="smart-upload">选择文档文件</label>
+                        <div class="upload-area" id="smart-upload-area">
+                            <input type="file" id="smart-upload" accept=".docx,.jpg,.jpeg,.png,.gif,.bmp,.webp" style="display: none;">
+                            <div class="upload-placeholder">
+                                <span class="upload-icon">📄</span>
+                                <p>拖拽文档到此处或点击下方按钮选择文件</p>
+                                <div class="upload-btn-container">
+                                    <button type="button" class="upload-btn" id="smart-upload-btn">📄 点击选择文件</button>
+                                </div>
+                                <small>
+                                    <strong>📄 Word文档:</strong> .docx格式，智能文本分析<br>
+                                    <strong>📷 图片文档:</strong> JPG、PNG等格式，OCR + AI识别<br>
+                                    <strong>🧠 AI功能:</strong> 自动结构分析，智能标题识别，格式转换
+                                </small>
+                            </div>
+                            <div class="upload-progress" style="display: none;">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text">处理中...</span>
+                            </div>
+                            <div class="upload-preview" style="display: none;">
+                                <div class="file-preview" id="file-preview">
+                                    <!-- 文件预览内容将在这里动态显示 -->
+                                </div>
+                                <div class="processing-controls">
+                                    <button type="button" id="start-processing-btn" class="primary-btn">🚀 开始智能处理</button>
+                                    <button type="button" id="clear-file-btn" class="secondary-btn">清除文件</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>或者手动输入</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="document-title">公文标题</label>
+                    <input type="text" id="document-title" placeholder="请输入公文标题">
+                </div>
+                
+                <div class="form-group">
+                    <label for="leader-info">领导职务、姓名</label>
+                    <input type="text" id="leader-info" placeholder="请输入领导职务、姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="document-content">正文内容</label>
+                    <textarea id="document-content" rows="20" placeholder="请输入正文内容，支持多级标题：
+一级标题直接输入
+(一)二级标题
+1.三级标题
+正文内容..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="attachment">附件内容（可选）</label>
+                    <textarea id="attachment" rows="5" placeholder="请输入附件内容"></textarea>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <h2>预览</h2>
+                <div class="preview-controls">
+                    <button id="preview-btn">生成预览</button>
+                    <button id="export-word-btn">导出Word</button>
+                    <button id="export-pdf-btn">导出PDF</button>
+                </div>
+                <div id="preview-area" class="preview-area">
+                    <div class="document-preview">
+                        <div class="page">
+                            <div id="preview-content">
+                                点击"生成预览"查看格式化后的文档
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.5.0/docx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <!-- OCR支持 -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <!-- Word转图片支持 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标题识别测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .input-area {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .result-area {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+        }
+        .heading-1 { color: #d32f2f; font-weight: bold; background: #ffebee; padding: 5px; margin: 2px 0; }
+        .heading-2 { color: #1976d2; font-weight: bold; background: #e3f2fd; padding: 5px; margin: 2px 0; }
+        .heading-3 { color: #388e3c; font-weight: bold; background: #e8f5e8; padding: 5px; margin: 2px 0; }
+        .content { color: #424242; background: #fafafa; padding: 5px; margin: 2px 0; }
+        .score { font-size: 12px; color: #666; float: right; }
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover { background-color: #1565c0; }
+        .sample-buttons {
+            margin: 10px 0;
+        }
+        .sample-buttons button {
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #4caf50;
+            font-size: 14px;
+            padding: 8px 16px;
+        }
+        .sample-buttons button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <h1>🎯 标题识别算法测试工具</h1>
+    
+    <div class="test-section">
+        <h2>测试内容</h2>
+        <div class="sample-buttons">
+            <button onclick="loadSample1()">示例1：复杂公文</button>
+            <button onclick="loadSample2()">示例2：通知类文档</button>
+            <button onclick="loadSample3()">示例3：会议纪要</button>
+            <button onclick="clearInput()">清空</button>
+        </div>
+        <textarea id="testInput" class="input-area" placeholder="请输入要测试的文档内容，或点击上方按钮加载示例..."></textarea>
+        <br><br>
+        <button onclick="testRecognition()">🔍 测试标题识别</button>
+    </div>
+
+    <div class="test-section">
+        <h2>识别结果</h2>
+        <div id="resultArea" class="result-area">
+            点击"测试标题识别"按钮查看结果...
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>说明</h2>
+        <ul>
+            <li><span style="color: #d32f2f;">■</span> 红色背景：一级标题（如：一、总体要求，第一章 基本原则）</li>
+            <li><span style="color: #1976d2;">■</span> 蓝色背景：二级标题（如：（一）指导思想，（二）工作目标）</li>
+            <li><span style="color: #388e3c;">■</span> 绿色背景：三级标题（如：1.基本要求，2.具体措施）</li>
+            <li><span style="color: #424242;">■</span> 灰色背景：正文内容</li>
+            <li>右侧数字为算法评分（分数越高越可能是标题）</li>
+        </ul>
+    </div>
+
+    <script>
+        // 引入改进后的标题识别算法
+        class TitleRecognizer {
+            analyzeLines(lines) {
+                const analysis = [];
+                
+                lines.forEach((line, index) => {
+                    const trimmedLine = line.trim();
+                    if (!trimmedLine) return;
+                    
+                    let score = 0;
+                    let features = {
+                        hasNumberPrefix: false,
+                        hasChinesePrefix: false,
+                        hasParentheses: false,
+                        isShort: false,
+                        hasKeywords: false,
+                        position: 'middle'
+                    };
+                    
+                    // 格式特征分析
+                    if (/^第?[一二三四五六七八九十零〇]{1,3}[章节条款项部分篇]/.test(trimmedLine)) {
+                        score += 40;
+                        features.hasChinesePrefix = true;
+                    }
+                    else if (/^[一二三四五六七八九十零〇]{1,3}[、.]/.test(trimmedLine)) {
+                        score += 35;
+                        features.hasChinesePrefix = true;
+                    }
+                    else if (/^[（\(][一二三四五六七八九十零〇]{1,3}[）\)]/.test(trimmedLine)) {
+                        score += 30;
+                        features.hasParentheses = true;
+                    }
+                    else if (/^[（\(]\d{1,2}[）\)]/.test(trimmedLine)) {
+                        score += 25;
+                        features.hasParentheses = true;
+                    }
+                    else if (/^\d{1,2}[、.]/.test(trimmedLine)) {
+                        score += 20;
+                        features.hasNumberPrefix = true;
+                    }
+                    else if (/^[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳]/.test(trimmedLine)) {
+                        score += 18;
+                        features.hasNumberPrefix = true;
+                    }
+                    
+                    // 位置特征分析
+                    if (index === 0 || index === 1) {
+                        score += 15;
+                        features.position = 'top';
+                    } else if (index > 0 && !lines[index - 1].trim()) {
+                        score += 12;
+                    }
+                    if (index < lines.length - 1 && !lines[index + 1].trim()) {
+                        score += 8;
+                    }
+                    
+                    // 长度特征分析
+                    if (trimmedLine.length >= 4 && trimmedLine.length <= 25) {
+                        score += 15;
+                        features.isShort = true;
+                    } else if (trimmedLine.length <= 15) {
+                        score += 12;
+                    } else if (trimmedLine.length > 40) {
+                        score -= 8;
+                    }
+                    
+                    // 内容语义分析
+                    const titleKeywords = [
+                        '通知', '决定', '意见', '办法', '规定', '方案', '计划', '总结', '报告',
+                        '制度', '管理', '工作', '活动', '会议', '学习', '教育', '培训',
+                        '安排', '部署', '要求', '措施', '保障', '组织', '实施', '开展',
+                        '加强', '推进', '完善', '建立', '健全', '落实', '贯彻', '执行',
+                        '关于', '为了', '根据', '按照', '依据', '遵循', '坚持'
+                    ];
+                    
+                    const hasKeyword = titleKeywords.some(keyword => trimmedLine.includes(keyword));
+                    if (hasKeyword && trimmedLine.length <= 30) {
+                        score += 15;
+                        features.hasKeywords = true;
+                    }
+                    
+                    // 排除正文特征
+                    const contentStarters = [
+                        '根据上级', '按照要求', '为进一步', '经研究', '现将', '现结合',
+                        '通过学习', '在工作中', '近年来', '目前', '当前', '今后',
+                        '我们要', '各单位', '全体', '广大', '深入贯彻', '认真落实'
+                    ];
+                    
+                    if (contentStarters.some(starter => trimmedLine.startsWith(starter))) {
+                        score -= 15;
+                    }
+                    
+                    if (trimmedLine.includes('。') && trimmedLine.length > 25) {
+                        score -= 20;
+                    }
+                    
+                    const punctCount = (trimmedLine.match(/[，。；！？：""'']/g) || []).length;
+                    if (punctCount >= 3) {
+                        score -= 12;
+                    }
+                    
+                    if (trimmedLine.endsWith('：') || trimmedLine.endsWith(':')) {
+                        score += 10;
+                    }
+                    
+                    analysis.push({
+                        index,
+                        line: trimmedLine,
+                        score,
+                        features
+                    });
+                });
+                
+                return analysis;
+            }
+
+            classifyLines(lines, analysis) {
+                const parsedContent = [];
+                
+                analysis.forEach(item => {
+                    const { line, score, features } = item;
+                    let type = 'content';
+                    
+                    if (score >= 35) {
+                        if (features.hasChinesePrefix && !features.hasParentheses) {
+                            type = 'heading-1';
+                        } else if (features.hasParentheses) {
+                            type = 'heading-2';
+                        } else if (score >= 40) {
+                            type = 'heading-1';
+                        }
+                    } else if (score >= 25) {
+                        if (features.hasParentheses) {
+                            type = 'heading-2';
+                        } else if (features.hasNumberPrefix) {
+                            type = 'heading-3';
+                        } else if (features.isShort && features.hasKeywords) {
+                            type = 'heading-1';
+                        }
+                    } else if (score >= 15) {
+                        if (features.hasNumberPrefix) {
+                            type = 'heading-3';
+                        } else if (features.isShort && !line.includes('。') && !line.includes('，')) {
+                            type = 'heading-1';
+                        }
+                    }
+                    
+                    if (type !== 'content') {
+                        if (line.includes('根据') || line.includes('按照') || line.includes('为了')) {
+                            if (score < 30) {
+                                type = 'content';
+                            }
+                        }
+                        
+                        if (line.length > 35 && type === 'heading-1') {
+                            type = 'content';
+                        }
+                    }
+                    
+                    parsedContent.push({
+                        type: type,
+                        content: line,
+                        confidence: Math.min(100, Math.max(0, score))
+                    });
+                });
+                
+                return parsedContent;
+            }
+
+            parseContent(content) {
+                const lines = content.split('\n').filter(line => line.trim());
+                const lineAnalysis = this.analyzeLines(lines);
+                const parsedContent = this.classifyLines(lines, lineAnalysis);
+                return parsedContent;
+            }
+        }
+
+        const recognizer = new TitleRecognizer();
+
+        function testRecognition() {
+            const input = document.getElementById('testInput').value;
+            if (!input.trim()) {
+                alert('请输入测试内容');
+                return;
+            }
+
+            const result = recognizer.parseContent(input);
+            displayResult(result);
+        }
+
+        function displayResult(result) {
+            const resultArea = document.getElementById('resultArea');
+            let html = '';
+
+            result.forEach(item => {
+                html += `<div class="${item.type}">
+                    ${item.content}
+                    <span class="score">分数: ${item.confidence}</span>
+                </div>`;
+            });
+
+            resultArea.innerHTML = html;
+        }
+
+        function loadSample1() {
+            document.getElementById('testInput').value = `关于加强党史学习教育活动的通知
+
+市委办公室主任 张三
+
+一、总体要求
+
+（一）指导思想
+根据党中央关于在全党开展党史学习教育的部署要求，现就我市开展党史学习教育活动有关事项通知如下。
+
+（二）基本原则
+1.坚持学史明理
+要把学习党史同学习新中国史、改革开放史、社会主义发展史结合起来。
+
+2.坚持学史增信
+要通过学习教育，增强历史自觉，保持战略定力。
+
+二、主要任务
+
+（一）专题学习
+各级党组织要制定具体学习计划，确保学习教育全覆盖。
+
+（二）实践活动
+要结合实际工作，开展形式多样的实践活动。
+
+三、组织保障
+
+各级党组织要高度重视，精心组织，确保学习教育活动取得实效。
+
+附件：
+1.党史学习教育活动实施方案
+2.学习材料清单`;
+        }
+
+        function loadSample2() {
+            document.getElementById('testInput').value = `关于做好春节期间安全工作的紧急通知
+
+各部门负责人：
+
+为确保春节期间安全稳定，经研究决定，现就有关工作通知如下：
+
+一、高度重视
+
+各部门要充分认识春节期间安全工作的重要性，切实提高思想认识。
+
+二、重点防范
+
+（一）消防安全
+1.加强用电管理
+2.规范用火行为
+
+（二）治安防控
+各部门要加强值班值守，严格执行24小时值班制度。
+
+三、应急处置
+
+发生突发事件时，要第一时间报告，快速响应，妥善处置。
+
+请各部门认真贯彻落实，确保春节期间安全稳定。`;
+        }
+
+        function loadSample3() {
+            document.getElementById('testInput').value = `2024年第一季度工作会议纪要
+
+会议时间：2024年1月15日
+参会人员：全体中层干部
+
+第一项议程 工作总结
+
+（一）主要成绩
+本季度各项工作进展顺利，圆满完成既定目标。
+
+（二）存在问题
+1.个别部门协调配合不够
+2.工作效率有待提高
+
+第二项议程 下步安排
+
+一、重点工作
+
+各部门要围绕年度目标，抓好以下重点工作：
+
+（一）项目推进
+要加快重点项目建设进度，确保按时完成。
+
+（二）队伍建设
+①加强业务培训
+②完善考核机制
+
+二、具体要求
+
+各部门要高度重视，确保各项任务落到实处。
+
+会议强调，全体干部要以更高的标准、更严的要求，扎实做好各项工作。`;
+        }
+
+        function clearInput() {
+            document.getElementById('testInput').value = '';
+            document.getElementById('resultArea').innerHTML = '点击"测试标题识别"按钮查看结果...';
+        }
+    </script>
+</body>
+</html>

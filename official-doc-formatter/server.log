@@ -1,0 +1,18 @@
+::1 - - [01/Aug/2025 06:08:19] "HEAD /test-title-recognition.html HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:08:24] "GET /test-title-recognition.html HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:09:11] "GET /test-title-recognition.html HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:09:11] code 404, message File not found
+::1 - - [01/Aug/2025 06:09:11] "GET /favicon.ico HTTP/1.1" 404 -
+::1 - - [01/Aug/2025 06:10:14] code 404, message File not found
+::1 - - [01/Aug/2025 06:10:14] "GET /official-doc-formatter/ HTTP/1.1" 404 -
+::1 - - [01/Aug/2025 06:10:53] "HEAD / HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:10:59] "HEAD /test-title-recognition.html HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:11:13] "GET / HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:11:13] "GET /styles.css HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:11:13] "GET /script.js HTTP/1.1" 200 -
+::1 - - [01/Aug/2025 06:11:31] code 404, message File not found
+::1 - - [01/Aug/2025 06:11:31] "GET /fonts/FangSongGB2312.ttf HTTP/1.1" 404 -
+::1 - - [01/Aug/2025 06:11:31] code 404, message File not found
+::1 - - [01/Aug/2025 06:11:31] "GET /fonts/KaiTiGB2312.ttf HTTP/1.1" 404 -
+::1 - - [01/Aug/2025 06:11:31] code 404, message File not found
+::1 - - [01/Aug/2025 06:11:31] "GET /fonts/FZXiaoBiaoSong.ttf HTTP/1.1" 404 -

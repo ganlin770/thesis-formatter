@@ -1,0 +1,30 @@
+
+> react_repo@0.0.0 dev /Users/ganlin/Desktop/agent_workspace (2)/thesis-formatter
+> yes | pnpm install && vite -- --port 5173 --strictPort
+
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: esbuild.                                            ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 420ms using pnpm v10.6.5
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 10.6.5 → 10.14.0.    │
+   │   Changelog: https://pnpm.io/v/10.14.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+
+  VITE v6.2.6  ready in 286 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+(node:85793) ExperimentalWarning: CommonJS module /Users/ganlin/Desktop/agent_workspace (2)/thesis-formatter/node_modules/.pnpm/tailwindcss@3.4.16/node_modules/tailwindcss/lib/lib/load-config.js is loading ES Module /Users/ganlin/Desktop/agent_workspace (2)/thesis-formatter/tailwind.config.js using require().
+Support for loading ES Module in require() is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+10:38:03 [vite] (client) ✨ new dependencies optimized: vite-plugin-node-polyfills/shims/buffer, vite-plugin-node-polyfills/shims/global, vite-plugin-node-polyfills/shims/process
+10:38:03 [vite] (client) ✨ optimized dependencies changed. reloading
