@@ -171,7 +171,7 @@ const DocumentContext = createContext<{
   resetDocument: () => void;
   // Database functions
   saveThesisInfoToDatabase: () => Promise<{ success: boolean; error?: string }>;
-  loadThesisInfoFromDatabase: () => Promise<{ success: boolean; error?: string }>;
+  loadThesisInfoFromDatabase: () => Promise<{ success: boolean; error?: string; data?: ThesisInfo }>;
 } | null>(null);
 
 export function DocumentProvider({ children }: { children: ReactNode }) {
@@ -232,7 +232,7 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
   };
 
   // 从数据库加载配置
-  const loadThesisInfoFromDatabase = async (): Promise<{ success: boolean; error?: string }> => {
+  const loadThesisInfoFromDatabase = async (): Promise<{ success: boolean; error?: string; data?: ThesisInfo }> => {
     try {
       console.log('开始从数据库加载配置...');
       const result = await loadUserConfiguration();
@@ -256,11 +256,13 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
 
         dispatch({ type: 'SET_THESIS_INFO', payload: loadedInfo });
         console.log('配置已更新到state:', loadedInfo);
+        
+        // 返回加载的数据
+        return { success: true, data: loadedInfo };
       } else {
         console.log('没有找到配置数据或加载失败:', result.error);
+        return { success: result.success, error: result.error };
       }
-      
-      return result;
     } catch (error) {
       console.error('从数据库加载配置失败:', error);
       return { success: false, error: '加载配置失败' };

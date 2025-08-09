@@ -83,14 +83,14 @@ const ConfigPage: React.FC = () => {
       console.log('手动加载配置...');
       const result = await loadThesisInfoFromDatabase();
       
-      if (result.success) {
-        console.log('配置加载成功，state.thesisInfo:', state.thesisInfo);
-        // 需要等一个渲染周期，让context state更新
-        setTimeout(() => {
-          setFormData(state.thesisInfo);
-          setIsModified(false);
-        }, 100);
+      if (result.success && result.data) {
+        console.log('配置加载成功:', result.data);
+        // 直接使用返回的数据更新表单
+        setFormData(result.data);
+        setIsModified(false);
         toast.success('配置已从云端加载！');
+      } else if (result.success && !result.data) {
+        toast.info('云端暂无保存的配置');
       } else {
         toast.error(`加载失败: ${result.error || '未知错误'}`);
       }
