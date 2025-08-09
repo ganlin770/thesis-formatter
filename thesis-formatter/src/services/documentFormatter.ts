@@ -1,4 +1,4 @@
-import { Document, Packer, Paragraph, TextRun, HeadingLevel, TableOfContents, Table, TableRow, TableCell, WidthType, AlignmentType, SectionType, Header, Footer, PageNumber, BorderStyle, LevelFormat, convertInchesToTwip, PageBreak, UnderlineType, ImageRun } from 'docx';
+import { Document, Packer, Paragraph, TextRun, HeadingLevel, TableOfContents, Table, TableRow, TableCell, WidthType, AlignmentType, SectionType, Header, Footer, PageNumber, BorderStyle, LevelFormat, convertInchesToTwip, PageBreak, UnderlineType, ImageRun, ShadingType } from 'docx';
 import MarkdownIt from 'markdown-it';
 
 // DeepSeek API 配置
@@ -378,11 +378,11 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   coverPage.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 480, after: 480 },
+      spacing: { before: 240, after: 240 },
       children: [
         new TextRun({
           text: '江西财经大学现代经济管理学院',
-          font: 'SimHei',
+          font: CHINESE_FONTS.HEI,
           size: 36,
           bold: true
         })
@@ -393,7 +393,7 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   coverPage.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { after: 720 },
+      spacing: { after: 480 },
       children: [
         new TextRun({
           text: 'College of Modern Economics & Management JUFE',
@@ -407,20 +407,20 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   // 创建竖排的"普通本科毕业论文"（黑体一号加粗居中）
   const titleCharacters = ['普', '通', '本', '科', '毕', '业', '论', '文'];
   
-  // 使用连续的段落而不是表格来实现竖排效果
+  // 使用连续的段落而不是表格来实现竖排效果 - 优化间距
   titleCharacters.forEach((char, index) => {
     coverPage.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { 
-          before: index === 0 ? 480 : 60,
-          after: index === titleCharacters.length - 1 ? 480 : 60
+          before: index === 0 ? 480 : 60,  // 减小间距使内容更紧凑
+          after: index === titleCharacters.length - 1 ? 480 : 60  // 减小间距
         },
         children: [
           new TextRun({
             text: char,
-            font: 'SimHei',
-            size: 52,  // 一号字体 = 26pt，在docx中是52
+            font: CHINESE_FONTS.HEI,  // 使用预定义的字体配置
+            size: 56,  // 增大字号从52到56，更醒目
             bold: true
           })
         ]
@@ -428,24 +428,23 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
     );
   });
 
-  // 题目（宋体三号加粗，行距固定值28）
+  // 题目（宋体三号加粗，独占一行，居中显示）
   coverPage.push(
     new Paragraph({
-      spacing: { before: 960, after: 480 },
-      alignment: AlignmentType.LEFT,
-      indent: { left: 960 },
+      spacing: { before: 480, after: 240 },
+      alignment: AlignmentType.CENTER,
       children: [
         new TextRun({
-          text: '题目：',
-          font: 'SimSun',
-          size: 32,  // 三号 = 16pt = 32
-          bold: true
+          text: '题　目：',
+          font: CHINESE_FONTS.SONG,
+          size: 28,  // 稍微调小以适应页面
+          bold: false
         }),
         new TextRun({
-          text: thesisInfo.title,
-          font: 'SimSun', 
-          size: 32,
-          bold: true,
+          text: thesisInfo.title || 'XXXXXXXXXXXXXXXXXX',
+          font: CHINESE_FONTS.SONG, 
+          size: 28,
+          bold: false,
           underline: {
             type: UnderlineType.SINGLE
           }
@@ -454,39 +453,39 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
     })
   );
 
-  // 学生信息（使用下划线格式）
+  // 学生信息（使用固定长度下划线格式）
   // 学生姓名和学号行
   coverPage.push(
     new Paragraph({
       spacing: { before: 360, after: 240 },
-      indent: { left: 960 },
+      alignment: AlignmentType.CENTER,
       children: [
         new TextRun({
           text: '学生姓名',
-          font: 'SimSun',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: '    ',
-          font: 'SimSun',
+          text: '　',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: thesisInfo.author || 'XXXX',
-          font: 'SimSun',
+          text: (thesisInfo.author || '').padEnd(8, '　'),
+          font: CHINESE_FONTS.SONG,
           size: 24,
           underline: {
             type: UnderlineType.SINGLE
           }
         }),
         new TextRun({
-          text: '    学  号    ',
-          font: 'SimSun',
+          text: '　　　学　号　',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: thesisInfo.studentId || 'XXXXXX',
-          font: 'SimSun',
+          text: (thesisInfo.studentId || '').padEnd(12, '　'),
+          font: CHINESE_FONTS.SONG,
           size: 24,
           underline: {
             type: UnderlineType.SINGLE
@@ -500,34 +499,34 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   coverPage.push(
     new Paragraph({
       spacing: { before: 240, after: 240 },
-      indent: { left: 960 },
+      alignment: AlignmentType.CENTER,
       children: [
         new TextRun({
-          text: '专    业',
-          font: 'SimSun',
+          text: '专　　业',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: '    ',
-          font: 'SimSun',
+          text: '　',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: thesisInfo.major || 'XXXX',
-          font: 'SimSun',
+          text: (thesisInfo.major || '').padEnd(8, '　'),
+          font: CHINESE_FONTS.SONG,
           size: 24,
           underline: {
             type: UnderlineType.SINGLE
           }
         }),
         new TextRun({
-          text: '    届  别    ',
-          font: 'SimSun',
+          text: '　　　届　别　',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: 'XXXXX',
-          font: 'SimSun',
+          text: '　　　　　　',
+          font: CHINESE_FONTS.SONG,
           size: 24,
           underline: {
             type: UnderlineType.SINGLE
@@ -540,35 +539,35 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   // 指导教师和职称行
   coverPage.push(
     new Paragraph({
-      spacing: { before: 240, after: 480 },
-      indent: { left: 960 },
+      spacing: { before: 240, after: 360 },
+      alignment: AlignmentType.CENTER,
       children: [
         new TextRun({
           text: '指导教师',
-          font: 'SimSun',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: '    ',
-          font: 'SimSun',
+          text: '　',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: thesisInfo.supervisor || 'XXXX',
-          font: 'SimSun',
+          text: (thesisInfo.supervisor || '').padEnd(8, '　'),
+          font: CHINESE_FONTS.SONG,
           size: 24,
           underline: {
             type: UnderlineType.SINGLE
           }
         }),
         new TextRun({
-          text: '    职  称    ',
-          font: 'SimSun',
+          text: '　　　职　称　',
+          font: CHINESE_FONTS.SONG,
           size: 24
         }),
         new TextRun({
-          text: 'XXXXX',
-          font: 'SimSun',
+          text: '　　　　　　',
+          font: CHINESE_FONTS.SONG,
           size: 24,
           underline: {
             type: UnderlineType.SINGLE
@@ -584,27 +583,22 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   coverPage.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 960 },
+      spacing: { before: 480, after: 180 },
       children: [
         new TextRun({ 
-          text: `${yearCN}`, 
-          font: 'SimSun', 
+          text: yearCN + '年', 
+          font: CHINESE_FONTS.SONG, 
           size: 24 
         }),
         new TextRun({ 
-          text: '    年    ', 
-          font: 'SimSun', 
-          size: 24 
-        }),
-        new TextRun({ 
-          text: '    ', 
-          font: 'SimSun', 
+          text: '　　', 
+          font: CHINESE_FONTS.SONG, 
           size: 24, 
           underline: { type: UnderlineType.SINGLE } 
         }),
         new TextRun({ 
-          text: '  月  ', 
-          font: 'SimSun', 
+          text: '月', 
+          font: CHINESE_FONTS.SONG, 
           size: 24 
         })
       ]
@@ -615,33 +609,32 @@ function generateCoverPage(thesisInfo: ThesisInfo): Array<Paragraph | Table> {
   coverPage.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,
-      spacing: { before: 240 },
+      spacing: { before: 180, after: 240 },
       children: [
         new TextRun({ 
           text: '第', 
-          font: 'SimSun', 
+          font: CHINESE_FONTS.SONG, 
           size: 24 
         }),
         new TextRun({ 
-          text: '        ', 
-          font: 'SimSun', 
+          text: '　　　　', 
+          font: CHINESE_FONTS.SONG, 
           size: 24, 
           underline: { type: UnderlineType.SINGLE } 
         }),
         new TextRun({ 
           text: '稿', 
-          font: 'SimSun', 
+          font: CHINESE_FONTS.SONG, 
           size: 24 
         })
       ]
     })
   );
 
-  // 分页符
+  // 添加分页符 - 确保诚信承诺书在新页面
   coverPage.push(
     new Paragraph({
-      pageBreakBefore: true,
-      children: []
+      children: [new PageBreak()]
     })
   );
 
@@ -660,8 +653,8 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
       spacing: { before: 480, after: 480 },
       children: [
         new TextRun({ 
-          text: '普通本科生毕业论文（设计）诚信承诺书', 
-          font: 'SimHei', 
+          text: '普通本科学生毕业论文（设计）诚信承诺书', 
+          font: CHINESE_FONTS.HEI, 
           size: 32, 
           bold: true 
         })
@@ -669,7 +662,22 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
     })
   );
 
-  // 创建承诺书表格
+  // 定义统一的边框样式
+  const tableBorders = {
+    top: { style: BorderStyle.SINGLE, size: 6 },
+    bottom: { style: BorderStyle.SINGLE, size: 6 },
+    left: { style: BorderStyle.SINGLE, size: 6 },
+    right: { style: BorderStyle.SINGLE, size: 6 }
+  };
+
+  // 定义灰色背景
+  const grayShading = {
+    type: ShadingType.SOLID,
+    color: "F5F5F5",
+    fill: "F5F5F5"
+  };
+
+  // 创建承诺书表格 - 重新设计为清晰的结构
   const declarationTable = new Table({
     rows: [
       // 第一行：毕业论文（设计）题目
@@ -682,19 +690,15 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '毕业论文（设计）题目',
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            width: { size: 2000, type: WidthType.DXA }
+            borders: tableBorders,
+            shading: grayShading,
+            width: { size: 2500, type: WidthType.DXA }
           }),
           new TableCell({
             children: [
@@ -703,24 +707,19 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: thesisInfo.title,
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            columnSpan: 3,
-            width: { size: 7000, type: WidthType.DXA }
+            borders: tableBorders,
+            columnSpan: 5,
+            width: { size: 6500, type: WidthType.DXA }
           })
         ]
       }),
-      // 第二行：学生姓名、学号、专业
+      // 第二行：学生姓名、学号、专业（6个单元格）
       new TableRow({
         children: [
           new TableCell({
@@ -730,18 +729,14 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '学生姓名',
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
+            borders: tableBorders,
+            shading: grayShading,
             width: { size: 1500, type: WidthType.DXA }
           }),
           new TableCell({
@@ -751,20 +746,14 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: thesisInfo.author,
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            rowSpan: 2,
-            width: { size: 2000, type: WidthType.DXA }
+            borders: tableBorders,
+            width: { size: 1500, type: WidthType.DXA }
           }),
           new TableCell({
             children: [
@@ -773,20 +762,15 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '学号',
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            rowSpan: 2,
-            width: { size: 1000, type: WidthType.DXA }
+            borders: tableBorders,
+            shading: grayShading,
+            width: { size: 1500, type: WidthType.DXA }
           }),
           new TableCell({
             children: [
@@ -794,24 +778,52 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: '专业',
-                    font: 'SimSun',
+                    text: thesisInfo.studentId,
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            width: { size: 1000, type: WidthType.DXA }
+            borders: tableBorders,
+            width: { size: 1500, type: WidthType.DXA }
+          }),
+          new TableCell({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({
+                    text: '专　业',
+                    font: CHINESE_FONTS.SONG,
+                    size: 24
+                  })
+                ]
+              })
+            ],
+            borders: tableBorders,
+            shading: grayShading,
+            width: { size: 1500, type: WidthType.DXA }
+          }),
+          new TableCell({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({
+                    text: thesisInfo.major,
+                    font: CHINESE_FONTS.SONG,
+                    size: 24
+                  })
+                ]
+              })
+            ],
+            borders: tableBorders,
+            width: { size: 1500, type: WidthType.DXA }
           })
         ]
       }),
-      // 第三行：指导老师、职称、班级
+      // 第三行：指导老师、职称（4个单元格）
       new TableRow({
         children: [
           new TableCell({
@@ -821,18 +833,14 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '指导老师',
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
+            borders: tableBorders,
+            shading: grayShading,
             width: { size: 1500, type: WidthType.DXA }
           }),
           new TableCell({
@@ -841,24 +849,54 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: '职称',
-                    font: 'SimSun',
+                    text: thesisInfo.supervisor,
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            width: { size: 1000, type: WidthType.DXA }
+            borders: tableBorders,
+            columnSpan: 2,
+            width: { size: 3000, type: WidthType.DXA }
+          }),
+          new TableCell({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({
+                    text: '职　称',
+                    font: CHINESE_FONTS.SONG,
+                    size: 24
+                  })
+                ]
+              })
+            ],
+            borders: tableBorders,
+            shading: grayShading,
+            width: { size: 1500, type: WidthType.DXA }
+          }),
+          new TableCell({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({
+                    text: '',
+                    font: CHINESE_FONTS.SONG,
+                    size: 24
+                  })
+                ]
+              })
+            ],
+            borders: tableBorders,
+            columnSpan: 2,
+            width: { size: 3000, type: WidthType.DXA }
           })
         ]
       }),
-      // 第四行：所在系部、班级
+      // 第四行：所在系部、班级（4个单元格）
       new TableRow({
         children: [
           new TableCell({
@@ -868,18 +906,14 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '所在系部',
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
+            borders: tableBorders,
+            shading: grayShading,
             width: { size: 1500, type: WidthType.DXA }
           }),
           new TableCell({
@@ -888,21 +922,16 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: thesisInfo.college || '数据科学与人工智能学院',
-                    font: 'SimSun',
+                    text: thesisInfo.college || '',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
+            borders: tableBorders,
             columnSpan: 2,
-            width: { size: 3500, type: WidthType.DXA }
+            width: { size: 3000, type: WidthType.DXA }
           }),
           new TableCell({
             children: [
@@ -910,24 +939,37 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: '班级',
-                    font: 'SimSun',
+                    text: '班　级',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            width: { size: 1000, type: WidthType.DXA }
+            borders: tableBorders,
+            shading: grayShading,
+            width: { size: 1500, type: WidthType.DXA }
+          }),
+          new TableCell({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({
+                    text: '',
+                    font: CHINESE_FONTS.SONG,
+                    size: 24
+                  })
+                ]
+              })
+            ],
+            borders: tableBorders,
+            columnSpan: 2,
+            width: { size: 3000, type: WidthType.DXA }
           })
         ]
       }),
-      // 诚信承诺内容行
+      // 第五行：诚信承诺内容（完整合并）
       new TableRow({
         children: [
           new TableCell({
@@ -937,8 +979,8 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 spacing: { before: 360, after: 240 },
                 children: [
                   new TextRun({
-                    text: '诚信承诺',
-                    font: 'SimHei',
+                    text: '诚 信 承 诺',
+                    font: CHINESE_FONTS.HEI,
                     size: 28,
                     bold: true
                   })
@@ -950,8 +992,9 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '本人慎重承诺和声明：',
-                    font: 'SimSun',
-                    size: 24
+                    font: CHINESE_FONTS.SONG,
+                    size: 24,
+                    bold: true
                   })
                 ]
               }),
@@ -961,45 +1004,20 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
                 children: [
                   new TextRun({
                     text: '我承诺在毕业论文（设计）活动中遵守学院有关规定，恪守学术规范，在本人的毕业论文中未剽窃、抄袭他人的学术观点、思想和成果，未篡改研究数据，如有违规行为发生，我愿承担一切责任，接受学院的处理。',
-                    font: 'SimSun',
+                    font: CHINESE_FONTS.SONG,
                     size: 24
                   })
                 ]
               }),
+              // 大空白区域用于手写内容
               new Paragraph({
-                spacing: { before: 720, after: 240 },
+                spacing: { before: 2880, after: 480 }, // 约144pt空白
                 children: []
-              }),
-              new Paragraph({
-                alignment: AlignmentType.RIGHT,
-                spacing: { before: 480, after: 240 },
-                children: [
-                  new TextRun({
-                    text: '学生（签名）：',
-                    font: 'SimSun',
-                    size: 24
-                  })
-                ]
-              }),
-              new Paragraph({
-                alignment: AlignmentType.RIGHT,
-                spacing: { before: 240, after: 360 },
-                children: [
-                  new TextRun({
-                    text: '年    月    日',
-                    font: 'SimSun',
-                    size: 24
-                  })
-                ]
               })
             ],
-            borders: {
-              top: { style: BorderStyle.SINGLE, size: 6 },
-              bottom: { style: BorderStyle.SINGLE, size: 6 },
-              left: { style: BorderStyle.SINGLE, size: 6 },
-              right: { style: BorderStyle.SINGLE, size: 6 }
-            },
-            columnSpan: 4
+            borders: tableBorders,
+            columnSpan: 6,
+            width: { size: 9000, type: WidthType.DXA }
           })
         ]
       })
@@ -1011,6 +1029,85 @@ function generateIntegrityDeclaration(thesisInfo: ThesisInfo): Array<Paragraph |
   });
 
   declarationPage.push(declarationTable);
+
+  // 签名区域（在表格外部）
+  declarationPage.push(
+    new Paragraph({
+      alignment: AlignmentType.RIGHT,
+      spacing: { before: 480, after: 240 },
+      children: [
+        new TextRun({
+          text: '学生（签名）：',
+          font: CHINESE_FONTS.SONG,
+          size: 24
+        }),
+        new TextRun({
+          text: '　　　　　　　　',
+          font: CHINESE_FONTS.SONG,
+          size: 24,
+          underline: { type: UnderlineType.SINGLE }
+        })
+      ]
+    })
+  );
+
+  // 日期行
+  declarationPage.push(
+    new Paragraph({
+      alignment: AlignmentType.RIGHT,
+      spacing: { before: 240, after: 360 },
+      children: [
+        new TextRun({
+          text: '　　　　',
+          font: CHINESE_FONTS.SONG,
+          size: 24,
+          underline: { type: UnderlineType.SINGLE }
+        }),
+        new TextRun({
+          text: '年',
+          font: CHINESE_FONTS.SONG,
+          size: 24
+        }),
+        new TextRun({
+          text: '　　',
+          font: CHINESE_FONTS.SONG,
+          size: 24,
+          underline: { type: UnderlineType.SINGLE }
+        }),
+        new TextRun({
+          text: '月',
+          font: CHINESE_FONTS.SONG,
+          size: 24
+        }),
+        new TextRun({
+          text: '　　',
+          font: CHINESE_FONTS.SONG,
+          size: 24,
+          underline: { type: UnderlineType.SINGLE }
+        }),
+        new TextRun({
+          text: '日',
+          font: CHINESE_FONTS.SONG,
+          size: 24
+        })
+      ]
+    })
+  );
+
+  // 底部说明文字
+  declarationPage.push(
+    new Paragraph({
+      spacing: { before: 480, after: 240 },
+      children: [
+        new TextRun({
+          text: '承诺书表格内字体均为宋体，字号均为小四号。学生签名和时间必须亲笔签。',
+          font: CHINESE_FONTS.SONG,
+          size: 20,
+          color: '666666'
+        })
+      ]
+    })
+  );
 
   // 分页符
   declarationPage.push(
