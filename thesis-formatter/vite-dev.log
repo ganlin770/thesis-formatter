@@ -28,3 +28,16 @@ Support for loading ES Module in require() is an experimental feature and might 
 (Use `node --trace-warnings ...` to show where the warning was created)
 10:38:03 [vite] (client) ✨ new dependencies optimized: vite-plugin-node-polyfills/shims/buffer, vite-plugin-node-polyfills/shims/global, vite-plugin-node-polyfills/shims/process
 10:38:03 [vite] (client) ✨ optimized dependencies changed. reloading
+11:14:47 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:16:35 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:17:52 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:18:18 [vite] (client) page reload dist/index.html
+11:18:18 [vite] (client) page reload dist/index.html
+11:18:31 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:22:07 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:22:36 [vite] (client) page reload dist/index.html
+11:22:36 [vite] (client) page reload dist/index.html
+11:23:36 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:29:13 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+11:29:45 [vite] (client) hmr update /src/index.css, /src/App.css, /src/pages/ProcessPage.tsx
+ ELIFECYCLE  Command failed.
