@@ -1,16 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Settings, User, Book, Calendar, School, GraduationCap, FileText, Save, Download, Loader2 } from 'lucide-react';
+import { Settings, User, Book, Calendar, School, GraduationCap, FileText, Save, Download, Loader2, AlertCircle } from 'lucide-react';
 import { useDocument } from '../contexts/DocumentContext';
+import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
 
 const ConfigPage: React.FC = () => {
   const navigate = useNavigate();
   const { state, setStep, setThesisInfo, saveThesisInfoToDatabase, loadThesisInfoFromDatabase } = useDocument();
+  const { user, initialized } = useAuth();
   const [formData, setFormData] = useState(state.thesisInfo);
   const [isModified, setIsModified] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
 
   useEffect(() => {
     setStep(2);
@@ -55,52 +58,99 @@ const ConfigPage: React.FC = () => {
   };
 
   const saveConfig = async () => {
+    // 检查认证状态
+    if (!initialized) {
+      console.log('[saveConfig] 认证系统尚未初始化');
+      toast.warning('认证系统正在初始化，请稍后再试');
+      return;
+    }
+    
+    if (!user) {
+      console.log('[saveConfig] 用户未登录');
+      toast.error('请先登录后再保存配置');
+      return;
+    }
+    
     setIsSaving(true);
     try {
+      console.log('[saveConfig] 开始保存配置，用户:', user.email);
       // 先更新本地状态
       setThesisInfo(formData);
-      
-      // 保存到数据库
-      const result = await saveThesisInfoToDatabase();
+      // 直接使用当前表单数据进行保存，避免依赖异步的 state
+      const result = await saveThesisInfoToDatabase(formData);
       
       if (result.success) {
+        console.log('[saveConfig] 配置保存成功');
         setIsModified(false);
         toast.success('配置已成功保存到云端！');
       } else {
+        console.error('[saveConfig] 保存失败:', result.error);
         toast.error(`保存失败: ${result.error || '未知错误'}`);
       }
     } catch (error) {
-      console.error('保存配置失败:', error);
-      toast.error('保存配置时发生错误');
+      console.error('[saveConfig] 保存配置异常:', error);
+      toast.error('保存配置时发生错误，请查看控制台了解详情');
     } finally {
       setIsSaving(false);
     }
   };
 
   const loadConfig = async () => {
+    // 检查认证状态
+    if (!initialized) {
+      console.log('[loadConfig] 认证系统尚未初始化');
+      toast.warning('认证系统正在初始化，请稍后再试');
+      return;
+    }
+    
+    if (!user) {
+      console.log('[loadConfig] 用户未登录');
+      toast.error('请先登录后再加载配置');
+      return;
+    }
+    
     setIsLoading(true);
     try {
-      console.log('手动加载配置...');
+      console.log('[loadConfig] 开始加载配置，用户:', user.email);
       const result = await loadThesisInfoFromDatabase();
       
       if (result.success && result.data) {
-        console.log('配置加载成功:', result.data);
+        console.log('[loadConfig] 配置加载成功:', result.data);
         // 直接使用返回的数据更新表单
         setFormData(result.data);
         setIsModified(false);
+        // 同步到全局 state，确保后续页面读取到最新数据
+        setThesisInfo(result.data);
         toast.success('配置已从云端加载！');
       } else if (result.success && !result.data) {
-        toast.info('云端暂无保存的配置');
+        console.log('[loadConfig] 云端暂无保存的配置');
+        toast.info('云端暂无保存的配置，您可以填写新配置并保存');
       } else {
+        console.error('[loadConfig] 加载失败:', result.error);
         toast.error(`加载失败: ${result.error || '未知错误'}`);
       }
     } catch (error) {
-      console.error('加载配置失败:', error);
-      toast.error('加载配置时发生错误');
+      console.error('[loadConfig] 加载配置异常:', error);
+      toast.error('加载配置时发生错误，请查看控制台了解详情');
     } finally {
       setIsLoading(false);
     }
   };
+  
+  // 当认证系统初始化完成且用户已登录时，自动加载一次配置
+  useEffect(() => {
+    if (initialized && user && !hasLoadedOnce) {
+      console.log('[ConfigPage] 认证已初始化，尝试自动加载配置...');
+      setHasLoadedOnce(true);
+      
+      // 延迟一小段时间确保所有状态都已稳定
+      const timer = setTimeout(() => {
+        loadConfig();
+      }, 300);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [initialized, user, hasLoadedOnce]);
 
   const inputFields = [
     {

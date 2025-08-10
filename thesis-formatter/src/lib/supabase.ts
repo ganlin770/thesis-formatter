@@ -56,15 +56,26 @@ async function retryOperation<T>(
 export async function saveUserConfiguration(config: UserConfiguration): Promise<{ success: boolean; error?: string; data?: UserConfiguration }> {
   try {
     // 获取当前登录用户
-    const { data: { user } } = await supabase.auth.getUser();
+    console.log('[saveUserConfiguration] 开始获取用户信息...');
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    
+    if (authError) {
+      console.error('[saveUserConfiguration] 获取用户信息失败:', authError);
+      return { success: false, error: '获取用户信息失败' };
+    }
     
     if (!user) {
+      console.log('[saveUserConfiguration] 用户未登录');
       return { success: false, error: '请先登录' };
     }
     
     const userId = user.id;
-    console.log('保存用户配置，用户ID:', userId);
-    console.log('配置数据:', config);
+    console.log('[saveUserConfiguration] 用户已认证，ID:', userId, 'Email:', user.email);
+    console.log('[saveUserConfiguration] 准备保存的配置:', {
+      title: config.title,
+      author: config.author,
+      student_id: config.student_id
+    });
     
     const configData = {
       user_id: userId,
@@ -85,14 +96,20 @@ export async function saveUserConfiguration(config: UserConfiguration): Promise<
     // 使用重试机制保存配置
     return await retryOperation(async () => {
       // 检查是否已存在配置
-      const { data: existing } = await supabase
+      console.log('[saveUserConfiguration] 检查是否已存在配置...');
+      const { data: existing, error: checkError } = await supabase
         .from('user_configurations')
         .select('id')
         .eq('user_id', userId)
         .single();
+      
+      // 忽略PGRST116错误（没有找到记录）
+      if (checkError && checkError.code !== 'PGRST116') {
+        console.error('[saveUserConfiguration] 检查现有配置失败:', checkError);
+      }
 
       if (existing) {
-        console.log('更新现有配置，ID:', existing.id);
+        console.log('[saveUserConfiguration] 更新现有配置，配置ID:', existing.id);
         // 更新现有配置
         const { data, error } = await supabase
           .from('user_configurations')
@@ -102,14 +119,18 @@ export async function saveUserConfiguration(config: UserConfiguration): Promise<
           .single();
 
         if (error) {
-          console.error('更新配置失败:', error);
+          console.error('[saveUserConfiguration] 更新配置失败:', {
+            code: error.code,
+            message: error.message,
+            details: error.details
+          });
           throw new Error(getErrorMessage(error));
         }
 
-        console.log('配置更新成功:', data);
+        console.log('[saveUserConfiguration] 配置更新成功，数据ID:', data?.id);
         return { success: true, data };
       } else {
-        console.log('创建新配置');
+        console.log('[saveUserConfiguration] 创建新配置...');
         // 创建新配置
         const { data, error } = await supabase
           .from('user_configurations')
@@ -118,16 +139,20 @@ export async function saveUserConfiguration(config: UserConfiguration): Promise<
           .single();
 
         if (error) {
-          console.error('创建配置失败:', error);
+          console.error('[saveUserConfiguration] 创建配置失败:', {
+            code: error.code,
+            message: error.message,
+            details: error.details
+          });
           throw new Error(getErrorMessage(error));
         }
 
-        console.log('配置创建成功:', data);
+        console.log('[saveUserConfiguration] 配置创建成功，数据ID:', data?.id);
         return { success: true, data };
       }
     });
   } catch (error) {
-    console.error('保存配置异常:', error);
+    console.error('[saveUserConfiguration] 保存配置异常:', error);
     const friendlyError = getFriendlyErrorMessage(error as Error);
     return { success: false, error: friendlyError };
   }
@@ -137,18 +162,26 @@ export async function saveUserConfiguration(config: UserConfiguration): Promise<
 export async function loadUserConfiguration(): Promise<{ success: boolean; error?: string; data?: UserConfiguration }> {
   try {
     // 获取当前登录用户
-    const { data: { user } } = await supabase.auth.getUser();
+    console.log('[loadUserConfiguration] 开始获取用户信息...');
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    
+    if (authError) {
+      console.error('[loadUserConfiguration] 获取用户信息失败:', authError);
+      return { success: false, error: '获取用户信息失败' };
+    }
     
     if (!user) {
-      console.log('用户未登录，无法加载配置');
+      console.log('[loadUserConfiguration] 用户未登录');
       return { success: false, error: '请先登录' };
     }
     
     const userId = user.id;
-    console.log('尝试加载用户配置，用户ID:', userId);
+    console.log('[loadUserConfiguration] 用户已认证，ID:', userId, 'Email:', user.email);
     
     // 使用重试机制加载配置
     return await retryOperation(async () => {
+      console.log('[loadUserConfiguration] 执行数据库查询...');
+      
       const { data, error } = await supabase
         .from('user_configurations')
         .select('*')
@@ -158,21 +191,40 @@ export async function loadUserConfiguration(): Promise<{ success: boolean; error
         .single();
 
       if (error) {
-        console.log('数据库查询错误:', error);
+        console.log('[loadUserConfiguration] 数据库查询返回错误:', {
+          code: error.code,
+          message: error.message,
+          details: error.details,
+          hint: error.hint
+        });
+        
         if (error.code === 'PGRST116') {
           // 没有找到配置，返回成功但无数据
-          console.log('未找到用户配置数据');
+          console.log('[loadUserConfiguration] 未找到用户配置（这是正常的，用户可能还没有保存过配置）');
           return { success: true, data: undefined };
         }
-        console.error('加载配置失败:', error);
+        
+        // RLS策略错误
+        if (error.code === '42501' || error.message?.includes('row-level security')) {
+          console.error('[loadUserConfiguration] RLS策略阻止了访问，用户ID:', userId);
+          throw new Error('数据访问权限不足，请检查用户认证状态');
+        }
+        
+        console.error('[loadUserConfiguration] 加载配置失败:', error);
         throw new Error(getErrorMessage(error));
       }
 
-      console.log('成功加载用户配置:', data);
+      console.log('[loadUserConfiguration] 成功加载配置:', {
+        id: data?.id,
+        user_id: data?.user_id,
+        title: data?.title,
+        updated_at: data?.updated_at
+      });
+      
       return { success: true, data };
     });
   } catch (error) {
-    console.error('加载配置异常:', error);
+    console.error('[loadUserConfiguration] 加载配置异常:', error);
     const friendlyError = getFriendlyErrorMessage(error as Error);
     return { success: false, error: friendlyError };
   }

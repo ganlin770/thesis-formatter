@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useReducer, ReactNode, useEffect } from 'react';
-import { saveUserConfiguration, loadUserConfiguration, UserConfiguration } from '../lib/supabase';
+import { saveUserConfiguration, loadUserConfiguration, UserConfiguration, supabase } from '../lib/supabase';
 
 interface ThesisInfo {
   title: string;
@@ -170,7 +170,7 @@ const DocumentContext = createContext<{
   setResultFile: (file: Blob, fileName: string) => void;
   resetDocument: () => void;
   // Database functions
-  saveThesisInfoToDatabase: () => Promise<{ success: boolean; error?: string }>;
+    saveThesisInfoToDatabase: (override?: Partial<ThesisInfo>) => Promise<{ success: boolean; error?: string }>;
   loadThesisInfoFromDatabase: () => Promise<{ success: boolean; error?: string; data?: ThesisInfo }>;
 } | null>(null);
 
@@ -206,21 +206,24 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
   };
 
   // 保存配置到数据库
-  const saveThesisInfoToDatabase = async (): Promise<{ success: boolean; error?: string }> => {
+  const saveThesisInfoToDatabase = async (override?: Partial<ThesisInfo>): Promise<{ success: boolean; error?: string }> => {
     try {
+      // 允许直接使用传入的表单数据，避免依赖异步的 state 更新
+      const source: ThesisInfo = { ...state.thesisInfo, ...(override || {}) } as ThesisInfo;
+
       const config: UserConfiguration = {
-        title: state.thesisInfo.title,
-        author: state.thesisInfo.author,
-        student_id: state.thesisInfo.studentId,
-        major: state.thesisInfo.major,
-        supervisor: state.thesisInfo.supervisor,
-        university: state.thesisInfo.university,
-        college: state.thesisInfo.college,
-        completion_date: state.thesisInfo.date,
-        keywords: state.thesisInfo.keywords,
-        abstract: state.thesisInfo.abstract,
-        abstract_en: state.thesisInfo.abstractEn,
-        keywords_en: state.thesisInfo.keywordsEn
+        title: source.title,
+        author: source.author,
+        student_id: source.studentId,
+        major: source.major,
+        supervisor: source.supervisor,
+        university: source.university,
+        college: source.college,
+        completion_date: source.date,
+        keywords: source.keywords,
+        abstract: source.abstract,
+        abstract_en: source.abstractEn,
+        keywords_en: source.keywordsEn
       };
 
       const result = await saveUserConfiguration(config);
@@ -269,41 +272,7 @@ export function DocumentProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // 组件挂载时自动加载配置
-  useEffect(() => {
-    const autoLoadConfig = async () => {
-      try {
-        console.log('自动加载配置...');
-        const result = await loadUserConfiguration();
-        
-        if (result.success && result.data) {
-          console.log('配置加载成功:', result.data);
-          const loadedInfo: ThesisInfo = {
-            title: result.data.title || '',
-            author: result.data.author || '',
-            studentId: result.data.student_id || '',
-            major: result.data.major || '',
-            supervisor: result.data.supervisor || '',
-            university: result.data.university || '江西财经大学',
-            college: result.data.college || '现代经济管理学院',
-            date: result.data.completion_date || new Date().toISOString().split('T')[0],
-            keywords: result.data.keywords || '',
-            abstract: result.data.abstract || '',
-            abstractEn: result.data.abstract_en || '',
-            keywordsEn: result.data.keywords_en || ''
-          };
-
-          dispatch({ type: 'SET_THESIS_INFO', payload: loadedInfo });
-        } else {
-          console.log('未找到保存的配置或加载失败:', result.error);
-        }
-      } catch (error) {
-        console.error('自动加载配置失败:', error);
-      }
-    };
-
-    autoLoadConfig();
-  }, []); // 空依赖数组是正确的，因为我们只想在组件挂载时执行一次
+  // 移除自动加载逻辑：仅在用户点击“加载配置”时显式加载
 
   return (
     <DocumentContext.Provider value={{
