@@ -255,6 +255,18 @@ export async function formatDocument(
                 }
               }
             ]
+          },
+          // 参考文献编号：[1]、[2]…
+          {
+            reference: 'ref-numbering',
+            levels: [
+              {
+                level: 0,
+                format: LevelFormat.DECIMAL,
+                text: '[%1]',
+                alignment: AlignmentType.START
+              }
+            ]
           }
         ]
       },
@@ -348,8 +360,8 @@ async function generateDocumentContent(
     children.push(...generateAbstract(thesisInfo, 'en'));
   }
 
-  // 5. 先解析正文内容以提取标题信息
-  const contentChildren = await generateMainContent(documentFile);
+  // 5. 先解析正文内容（移除与封面相同的主标题、抽取参考文献、解析表格等）
+  const { contentChildren, references } = await generateMainContent(documentFile, thesisInfo);
 
   // 6. 基于提取的标题生成目录（摘要和Abstract不包含在目录中）
   if (settings.includeToc) {
@@ -358,6 +370,11 @@ async function generateDocumentContent(
 
   // 7. 添加正文内容
   children.push(...contentChildren);
+
+  // 8. 追加参考文献（如抽取到）
+  if (references.length > 0) {
+    children.push(...generateReferencesSection(references));
+  }
 
   return children;
 }
@@ -1416,18 +1433,123 @@ async function analyzeDocumentWithDeepSeek(content: string): Promise<ExtractedHe
   }
 }
 
-async function generateMainContent(documentFile: DocumentFile): Promise<Paragraph[]> {
+interface MainParseResult { contentChildren: Array<Paragraph | Table>; references: string[] }
+
+async function generateMainContent(documentFile: DocumentFile, thesisInfo: ThesisInfo): Promise<MainParseResult> {
   const content = documentFile.content || '';
   
   // 清空之前的标题
   extractedHeadings = [];
   
   if (documentFile.type === 'markdown') {
-    return await parseMarkdownContent(content);
+    const cleaned = removeDuplicateMainTitleFromMarkdown(content, thesisInfo.title);
+    const { body, references } = splitReferencesFromMarkdown(cleaned);
+    const nodes = await parseMarkdownContent(body);
+    return { contentChildren: nodes, references };
   } else {
     // Word文档处理，这里简化为纯文本处理
-    return await parseTextContent(content);
+    const cleaned = removeDuplicateMainTitleFromText(content, thesisInfo.title);
+    const { body, references } = splitReferencesFromText(cleaned);
+    const nodes = await parseTextContent(body);
+    return { contentChildren: nodes, references };
   }
+}
+
+// 工具：移除与封面相同的主标题（Markdown/纯文本）
+function normalizeForCompare(s: string): string {
+  return (s || '')
+    .replace(/[\s\u3000·、，,。.;；:：\-—_\[\]\(\)\{\}]/g, '')
+    .trim();
+}
+
+function removeDuplicateMainTitleFromMarkdown(markdown: string, thesisTitle: string): string {
+  const titleNorm = normalizeForCompare(thesisTitle);
+  if (!titleNorm) return markdown;
+  const lines = markdown.split('\n');
+  const out: string[] = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    // 仅在一级/二级大标题位置剔除与封面相同的标题
+    const m = line.match(/^(#{1,3})\s+(.+)$/);
+    if (m) {
+      const norm = normalizeForCompare(m[2]);
+      if (norm && norm.includes(titleNorm)) continue;
+    }
+    // 也处理无#的“独行大字标题”
+    if (!m && line.length > 0 && line.length < 80) {
+      const norm2 = normalizeForCompare(line);
+      if (norm2 && norm2.includes(titleNorm)) continue;
+    }
+    out.push(raw);
+  }
+  return out.join('\n');
+}
+
+function removeDuplicateMainTitleFromText(text: string, thesisTitle: string): string {
+  const titleNorm = normalizeForCompare(thesisTitle);
+  if (!titleNorm) return text;
+  const lines = text.split('\n');
+  const out: string[] = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { out.push(raw); continue; }
+    const norm = normalizeForCompare(line);
+    // 若与封面标题相同（忽略空白与标点），则跳过
+    if (norm && norm.includes(titleNorm)) continue;
+    out.push(raw);
+  }
+  return out.join('\n');
+}
+
+// 从 Markdown 中分离“参考文献”段落
+function splitReferencesFromMarkdown(content: string): { body: string; references: string[] } {
+  const lines = content.split('\n');
+  const references: string[] = [];
+  const out: string[] = [];
+  let inRef = false;
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const line = raw.trim();
+    if (!inRef && /^#{0,3}\s*参考文献\s*$/.test(line)) { inRef = true; continue; }
+    if (inRef) {
+      if (/^#{1,6}\s+/.test(line) || /^致谢$/.test(line)) { inRef = false; out.push(raw); continue; }
+      if (line) references.push(line);
+      continue;
+    }
+    out.push(raw);
+  }
+  return { body: out.join('\n'), references: cleanReferenceItems(references) };
+}
+
+// 从纯文本中分离“参考文献”段落
+function splitReferencesFromText(content: string): { body: string; references: string[] } {
+  const lines = content.split('\n');
+  const references: string[] = [];
+  const out: string[] = [];
+  let inRef = false;
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const line = raw.trim();
+    if (!inRef && /^参考文献$/.test(line)) { inRef = true; continue; }
+    if (inRef) {
+      if (/^(致谢|Acknowledgements?)$/.test(line)) { inRef = false; out.push(raw); continue; }
+      if (line) references.push(line);
+      continue;
+    }
+    out.push(raw);
+  }
+  return { body: out.join('\n'), references: cleanReferenceItems(references) };
+}
+
+// 参考文献条目轻度清洗（去多空格/重复标点）
+function cleanReferenceItems(items: string[]): string[] {
+  return items.map((s) => s
+    .replace(/\s+/g, ' ')
+    .replace(/[，,]{2,}/g, '，')
+    .replace(/[。\.]{2,}/g, '。')
+    .replace(/\s*\[?\d+\]?\.?\s*/, '') // 去掉开头序号，统一由编号系统生成
+    .trim()
+  ).filter(Boolean);
 }
 
 // 提取文档中的标题 - 增强版：优先使用AI，回退到规则匹配
@@ -1603,13 +1725,13 @@ function convertChineseNumberToArabic(chineseNum: string): number {
   return 1; // 默认返回1
 }
 
-async function parseMarkdownContent(markdown: string): Promise<Paragraph[]> {
+async function parseMarkdownContent(markdown: string): Promise<Array<Paragraph | Table>> {
   // 提取标题信息
   extractedHeadings = await extractHeadingsFromContent(markdown, 'markdown');
   
   const md = new MarkdownIt();
   const tokens = md.parse(markdown, {});
-  const paragraphs: Paragraph[] = [];
+  const paragraphs: Array<Paragraph | Table> = [];
 
   for (const token of tokens) {
     if (token.type === 'heading_open') {
@@ -1654,13 +1776,18 @@ async function parseMarkdownContent(markdown: string): Promise<Paragraph[]> {
           })
         );
       }
+    } else if (token.type === 'table_open') {
+      // 解析 markdown-it 表格
+      const startIdx = tokens.indexOf(token);
+      const { table } = buildTableFromMarkdownTokens(tokens, startIdx) || {};
+      if (table) paragraphs.push(table);
     }
   }
 
   return paragraphs;
 }
 
-async function parseTextContent(text: string): Promise<Paragraph[]> {
+async function parseTextContent(text: string): Promise<Array<Paragraph | Table>> {
   // 提取标题信息
   extractedHeadings = await extractHeadingsFromContent(text, 'word');
   
@@ -1706,4 +1833,72 @@ async function parseTextContent(text: string): Promise<Paragraph[]> {
       });
     }
   });
+}
+
+// 将 markdown-it 的 tokens 构造成标准表格
+function buildTableFromMarkdownTokens(tokens: any[], startIndex: number): { table: Table } | null {
+  const rows: string[][] = [];
+  let i = startIndex;
+  let current: string[] = [];
+  let inHeader = false;
+  for (; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type === 'thead_open') inHeader = true;
+    if (t.type === 'thead_close') inHeader = false;
+    if (t.type === 'tr_open') current = [];
+    if (t.type === 'th_open' || t.type === 'td_open') {
+      const inline = tokens[i + 1];
+      current.push(inline && inline.type === 'inline' ? inline.content : '');
+    }
+    if (t.type === 'tr_close') { rows.push(current.slice()); current = []; }
+    if (t.type === 'table_close') break;
+  }
+  if (!rows.length) return null;
+  return { table: buildStandardTable(rows) };
+}
+
+// 统一规范表格构造（表头5号宋体加粗居中；表体小5号宋体居中；边框0.75pt；等宽列）
+function buildStandardTable(cells: string[][]): Table {
+  const numCols = Math.max(...cells.map(r => r.length));
+  const tableRows = cells.map((row, rowIndex) => new TableRow({
+    children: new Array(numCols).fill(null).map((_, idx) => {
+      const text = (row[idx] || '').trim();
+      const isHeader = rowIndex === 0; // 认为第一行为表头
+      return new TableCell({
+        children: [
+          new Paragraph({
+            alignment: AlignmentType.CENTER,
+            children: [new TextRun({ text, font: CHINESE_FONTS.SONG, size: 21, bold: isHeader })]
+          })
+        ],
+        borders: {
+          top: { style: BorderStyle.SINGLE, size: 6 },
+          bottom: { style: BorderStyle.SINGLE, size: 6 },
+          left: { style: BorderStyle.SINGLE, size: 6 },
+          right: { style: BorderStyle.SINGLE, size: 6 }
+        }
+      });
+    })
+  }));
+
+  return new Table({ rows: tableRows, width: { size: 100, type: WidthType.PERCENT } });
+}
+
+// 参考文献章节生成：标题小三宋体加粗居中；条目5号宋体、固定行距18pt、悬挂缩进；自动编号 [n]
+function generateReferencesSection(items: string[]): Paragraph[] {
+  const result: Paragraph[] = [];
+  result.push(new Paragraph({
+    alignment: AlignmentType.CENTER,
+    spacing: { before: 480, after: 480 },
+    children: [new TextRun({ text: '参考文献', font: 'SimSun', size: 32, bold: true })]
+  }));
+  items.forEach((text) => {
+    result.push(new Paragraph({
+      numbering: { reference: 'ref-numbering', level: 0 },
+      spacing: { line: 360 },
+      indent: { left: 480, hanging: 480 },
+      children: [new TextRun({ text, font: 'SimSun', size: 21 })]
+    }));
+  });
+  return result;
 }
